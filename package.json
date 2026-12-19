@@ -5,7 +5,9 @@
   "scripts": {
     "test": "node --test progress.test.js",
     "dev": "vite --port 3000",
-    "build": "vite build"
+    "build": "vite build",
+    "predev": "node import-map.mjs --ensure",
+    "prebuild": "node import-map.mjs --ensure"
   },
   "keywords": [],
   "author": "",

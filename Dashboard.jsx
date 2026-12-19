@@ -1,5 +1,6 @@
 ﻿import React, { useState, useEffect } from "react";
-import Atlas from "./Atlas";
+import Atlas from "./MapView";
+import { points } from "./catalog.json";
 import { missions, toggle, advance } from "./progress";
 import {
   ShieldCheck,
@@ -40,11 +41,12 @@ export default function Diary({ brand, db, id, exit }) {
   }, []);
   const {
     n = 0,
-    items = [],
+    mapItems = [],
     history = [],
     mission = "",
     percent = 0,
   } = row?.state || {};
+  const items = points.filter((p) => mapItems.includes(p.id)).map((p) => p.id);
   async function save(patch, title) {
     wait(true);
     try {
@@ -179,15 +181,14 @@ export default function Diary({ brand, db, id, exit }) {
               </article>
             )}
             <p>
-              Catálogo de demonstração · Missões e pontos fictícios, separados
-              do seu save.
+              Missões fictícias para teste. O mapa comunitário tem progresso independente do save.
             </p>
             {tab === "Progresso" ? (
               <>
                 <div className="grid">
                   {[
                     ["Missões", n, 8, Target],
-                    ["Colecionáveis", items.length, 12, Diamond],
+                    ["Colecionáveis", items.length, points.length, Diamond],
                   ].map(([name, a, b, Icon]) => (
                     <article key={name}>
                       <div className="row">
@@ -225,9 +226,9 @@ export default function Diary({ brand, db, id, exit }) {
                 busy={busy}
                 mark={(i) =>
                   save(
-                    { items: toggle(items, i) },
+                    { mapItems: toggle(mapItems, i) },
                     "Item " +
-                      (i + 1) +
+                      (points.findIndex((p) => p.id === i) + 1) +
                       (items.includes(i) ? " desmarcado" : " coletado"),
                   )
                 }
@@ -260,17 +261,7 @@ export default function Diary({ brand, db, id, exit }) {
                     <>
                       <small>CAPÍTULO 1 · {n + 1} DE 8</small>
                       <h2>{reveal ? missions[n] : "Antes de avançar"}</h2>
-                      <p>
-                        {n === 1
-                          ? "1 item pode ficar indisponível."
-                          : "Itens perdíveis · Não verificado"}
-                      </p>
-                      {reveal && n === 1 && (
-                        <p>
-                          Confira o item 3 no mapa.{" "}
-                          {items.includes(2) ? "Já coletado." : "Pendente."}
-                        </p>
-                      )}
+                      <p>Itens perdíveis · Não verificado</p>
                       <button className="ghost" onClick={() => show(!reveal)}>
                         {reveal ? "Ocultar" : "Revelar"}
                       </button>

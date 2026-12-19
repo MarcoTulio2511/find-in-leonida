@@ -147,3 +147,32 @@ input[type="checkbox"] {
     font-size: 12px;
   }
 }
+.atlas a {
+  color: #ffa694;
+}
+.atlas select,
+.choices button {
+  background: #30233f;
+  border: 1px solid #755879;
+  color: #fff;
+  padding: 12px;
+  border-radius: 10px;
+  font: inherit;
+  max-width: 100%;
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 9px;
+  margin-top: 16px;
+}
+.choices button[aria-pressed="true"] {
+  background: #ff8884;
+  color: #20152a;
+}
+.atlas .leaflet-container {
+  height: 55vh;
+}
+.atlas .leaflet-control a {
+  color: #412847;
+}
