@@ -1,0 +1,121 @@
+* {
+  box-sizing: border-box;
+}
+body,
+button,
+input {
+  font:
+    16px "Outfit Variable",
+    sans-serif;
+  color: #fff6eb;
+}
+button,
+input {
+  border: 0;
+  border-radius: 12px;
+  padding: 14px 20px;
+  background: transparent;
+  min-width: 0;
+}
+button,
+strong,
+i,
+small,
+label,
+nav,
+header,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+button,
+i {
+  background: #ff817c;
+  color: #1d1021;
+  font-weight: 680;
+  cursor: pointer;
+  justify-content: center;
+}
+button:hover {
+  filter: brightness(1.18);
+}
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+strong {
+  font-size: 21px;
+  letter-spacing: -0.6px;
+}
+i {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(#ffc18e, #fc648b);
+}
+.login {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  background:
+    linear-gradient(90deg, #120e1efc, transparent 99%),
+    url(/sunset.svg) center/cover;
+}
+.login section {
+  width: min(400px, 86vw);
+  margin-right: 40vw;
+}
+h1 {
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  margin: 36px 0 12px;
+}
+em {
+  font-style: normal;
+  color: #ff8886;
+}
+p,
+small {
+  color: #c7bed6;
+}
+label {
+  border: 1px solid #ffffff38;
+  background: #130f20bb;
+  padding-left: 18px;
+  border-radius: 12px;
+}
+input {
+  width: 100%;
+  padding-left: 4px;
+}
+form {
+  display: grid;
+  gap: 14px;
+  margin: 30px auto 10px;
+}
+.ghost,
+nav button {
+  background: transparent;
+  color: #eee2f4;
+}
+.login .ghost {
+  width: 100%;
+}
+small {
+  justify-content: center;
+  margin-top: 26px;
+}
+main {
+  width: min(1060px, 90%);
+  margin: auto;
+}
+@media (max-width: 760px) {
+  .login section {
+    margin: 0;
+    background: #130f20df;
+    padding: 24px;
+    border-radius: 24px;
+  }
+}
