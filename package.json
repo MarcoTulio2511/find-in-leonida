@@ -1,26 +1,24 @@
 {
-  "name": "diario-leonida",
-  "version": "1.0.0",
-  "description": "",
+  "name": "diario-de-leonida",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
   "scripts": {
-    "test": "node --test progress.test.js",
-    "dev": "vite --port 3000",
+    "dev": "vite",
     "build": "vite build",
-    "predev": "node import-map.mjs --ensure",
-    "prebuild": "node import-map.mjs --ensure"
+    "preview": "vite preview",
+    "test": "vitest run"
   },
-  "keywords": [],
-  "author": "",
   "dependencies": {
-    "@fontsource-variable/outfit": "5.3.1",
-    "@supabase/supabase-js": "2.120.1",
-    "leaflet": "1.9.4",
-    "lucide-react": "1.94.0",
-    "playwright-core": "1.66.1",
-    "prettier": "3.10.3",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "vite": "7.3.8"
+    "@supabase/supabase-js": "^2.120.1",
+    "leaflet": "^1.9.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-leaflet": "^5.0.0"
   },
-  "type": "module"
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
 }

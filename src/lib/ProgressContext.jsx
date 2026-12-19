@@ -1,0 +1,115 @@
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import catalog from '../data/catalog.json'
+import { createStore } from './store.js'
+import { flattenMissions, missionIndex } from './progress.js'
+
+const ProgressContext = createContext(null)
+const missions = flattenMissions(catalog)
+
+const SPOILER_KEY = 'diario-leonida:sem-spoilers'
+const REVEALED_KEY = 'diario-leonida:revelados'
+
+function useLocalState(key, initial) {
+  const [value, setValue] = useState(() => {
+    try {
+      const raw = localStorage.getItem(key)
+      return raw === null ? initial : JSON.parse(raw)
+    } catch {
+      return initial
+    }
+  })
+  useEffect(() => localStorage.setItem(key, JSON.stringify(value)), [key, value])
+  return [value, setValue]
+}
+
+export function ProgressProvider({ userId, children }) {
+  const store = useMemo(() => createStore(userId), [userId])
+  const [state, setState] = useState(null)
+  const [error, setError] = useState(null)
+  const [spoilerFree, setSpoilerFree] = useLocalState(SPOILER_KEY, true)
+  const [revealedList, setRevealedList] = useLocalState(REVEALED_KEY, [])
+  const revealed = useMemo(() => new Set(revealedList), [revealedList])
+
+  const reload = useCallback(async () => {
+    try {
+      setState(await store.load())
+      setError(null)
+    } catch (e) {
+      setError(e.message)
+    }
+  }, [store])
+
+  // Carrega ao entrar e de novo quando a aba volta ao foco (sincroniza PC <-> celular).
+  useEffect(() => {
+    reload()
+    const onVisible = () => document.visibilityState === 'visible' && reload()
+    document.addEventListener('visibilitychange', onVisible)
+    return () => document.removeEventListener('visibilitychange', onVisible)
+  }, [reload])
+
+  const run = useCallback(
+    async (fn) => {
+      try {
+        await fn()
+      } catch (e) {
+        setError(e.message)
+      }
+      await reload()
+    },
+    [reload],
+  )
+
+  /** Define a última missão concluída. `source`: 'manual' | 'save'. */
+  const setLastMission = useCallback(
+    (missionId, { source = 'manual', saveLabel = null } = {}) =>
+      run(async () => {
+        const prev = missionIndex(missions, state?.lastMissionId)
+        const next = missionIndex(missions, missionId)
+        const forward = next > prev
+        await store.setLastMission(missionId, {
+          source,
+          saveLabel,
+          kind: forward ? 'mission_done' : 'mission_undone',
+          refId: forward ? missionId : state?.lastMissionId,
+        })
+      }),
+    [run, store, state?.lastMissionId],
+  )
+
+  const toggleItem = useCallback(
+    (itemId) => {
+      const value = !state?.collected.has(itemId)
+      // Atualização otimista para o clique responder na hora.
+      setState((s) => {
+        const collected = new Set(s.collected)
+        value ? collected.add(itemId) : collected.delete(itemId)
+        return { ...s, collected }
+      })
+      return run(() => store.setCollected(itemId, value))
+    },
+    [run, store, state],
+  )
+
+  const reveal = useCallback((id) => setRevealedList((l) => (l.includes(id) ? l : [...l, id])), [setRevealedList])
+  const isRevealed = useCallback((id) => !spoilerFree || revealed.has(id), [spoilerFree, revealed])
+
+  const value = {
+    catalog,
+    missions,
+    state,
+    error,
+    clearError: () => setError(null),
+    reload,
+    setLastMission,
+    toggleItem,
+    spoilerFree,
+    setSpoilerFree,
+    reveal,
+    isRevealed,
+  }
+  return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>
+}
+
+export function useProgress() {
+  return useContext(ProgressContext)
+}
