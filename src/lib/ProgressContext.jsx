@@ -1,10 +1,27 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import catalog from '../data/catalog.json'
+import missionsData from '../data/missions.json'
+import missables from '../data/missables.json'
 import { createStore } from './store.js'
-import { flattenMissions, missionIndex } from './progress.js'
+import { buildCatalog, flattenMissions, missionIndex } from './progress.js'
 
 const ProgressContext = createContext(null)
-const missions = flattenMissions(catalog)
+const missions = flattenMissions(missionsData)
+
+// Dados do mapa (Open GTA 6 Map, ~1,7 MB) ficam em public/ e só são baixados depois do login.
+let catalogPromise
+function loadCatalog() {
+  catalogPromise ??= fetch('./data/leonida.json')
+    .then((r) => {
+      if (!r.ok) throw new Error(`Não consegui carregar os dados do mapa (HTTP ${r.status}).`)
+      return r.json()
+    })
+    .then((mapData) => buildCatalog(missionsData, mapData, missables.items))
+    .catch((e) => {
+      catalogPromise = null
+      throw e
+    })
+  return catalogPromise
+}
 
 const SPOILER_KEY = 'diario-leonida:sem-spoilers'
 const REVEALED_KEY = 'diario-leonida:revelados'
@@ -25,7 +42,12 @@ function useLocalState(key, initial) {
 export function ProgressProvider({ userId, children }) {
   const store = useMemo(() => createStore(userId), [userId])
   const [state, setState] = useState(null)
+  const [catalog, setCatalog] = useState(null)
   const [error, setError] = useState(null)
+
+  useEffect(() => {
+    loadCatalog().then(setCatalog, (e) => setError(e.message))
+  }, [])
   const [spoilerFree, setSpoilerFree] = useLocalState(SPOILER_KEY, true)
   const [revealedList, setRevealedList] = useLocalState(REVEALED_KEY, [])
   const revealed = useMemo(() => new Set(revealedList), [revealedList])

@@ -1,0 +1,4 @@
+{
+  "note": "Liga itens do mapa às missões. disappearsAfter = some quando a missão é concluída; availableAfter = só aparece depois dela. Chave = id do item no Open GTA 6 Map.",
+  "items": {}
+}

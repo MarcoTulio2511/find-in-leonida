@@ -5,8 +5,10 @@ mostra o que fazer antes de avançar (itens que podem sumir), com nomes futuros 
 **Revelar**.
 
 - **React + Vite + Leaflet + Supabase**
-- Catálogo (missões, colecionáveis, mapa) é estático em [`src/data/catalog.json`](src/data/catalog.json).
-  Por enquanto são **dados fictícios** (Missão A, Item 1…).
+- **Mapa, colecionáveis e atividades reais** vêm do [Open GTA 6 Map](https://github.com/fbritoferreira/gta6)
+  (CC BY 4.0): ~7.700 locais em 45 categorias, com textos em pt-BR, em
+  [`public/data/leonida.json`](public/data/leonida.json). Os tiles e as fotos são carregados direto do site deles.
+- As **missões ainda são fictícias** (Missão A…) em [`src/data/missions.json`](src/data/missions.json).
 - O banco guarda só o que você marcou: última missão, itens coletados e o histórico.
 
 ## Rodando
@@ -36,8 +38,8 @@ Sem `.env.local` o app abre em **modo local** (progresso só no `localStorage`),
 | Tela | O que faz |
 | --- | --- |
 | **Missões** | Lista por capítulo. Concluídas aparecem com nome; a próxima e as futuras ficam ocultas até você tocar em Revelar. Mostra o aviso "Antes de começar" e, se a lista de perdíveis não foi conferida, **Não verificado** (nunca "pode seguir tranquilo"). |
-| **Mapa** | Fundo neutro (grade) até ligarmos o mapa real. Filtros, pins de missões só até a próxima, itens que somem na próxima missão com contorno branco, botão de marcar como coletado. |
-| **Progresso** | Barras de missões/colecionáveis/atividades, atividade recente e a **pasta dos saves**. |
+| **Mapa** | Mapa real de Leonida (noite/dia). Filtros por grupo e categoria com contagem encontrados/total, pins em canvas (aguenta todos ligados). No popup, nome e dica/foto ficam atrás de **Revelar**; botão **Marcar como encontrado**. Itens que somem na próxima missão ganham contorno branco. |
+| **Progresso** | Missões, **Checklist 100%** (só as categorias que contam para os 100% do jogo), barras por grupo, tabela por categoria, atividade recente e a **pasta dos saves**. |
 
 O botão **Sem spoilers** no topo liga/desliga tudo de uma vez. O que você revelou fica lembrado neste aparelho.
 
@@ -51,23 +53,43 @@ registro, atualiza a última missão concluída (marcado como "via save") e isso
 O arquivo nunca sai do PC. Se o jogo gravar o nome comprimido/criptografado, o painel avisa
 "Nome de missão não encontrado no arquivo" e o caminho é marcar manual (ou, depois, importar por print).
 
-## Formato do catálogo
+## Dados do mapa
+
+Atualize quando o Open GTA 6 Map ganhar locais novos:
+
+```bash
+npm run import:map                     # baixa de https://gta6.fbritoferreira.com
+npm run import:map -- ../gta6/public   # ou de um clone local
+```
+
+O script ([`scripts/import-open-gta6.mjs`](scripts/import-open-gta6.mjs)) só lê JSON, fica com as categorias que
+têm pin (tira lojas, comida, transporte…) e troca os textos pela tradução pt-BR do próprio projeto. Os ids dos
+locais são os do Open GTA 6 Map, então o que você marcou continua valendo depois de reimportar.
+
+**Créditos:** mapa e dados de [Open GTA 6 Map](https://github.com/fbritoferreira/gta6) (fbritoferreira e
+colaboradores), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), adaptados (recorte e textos em
+pt-BR). O crédito também aparece no canto do mapa. Grand Theft Auto, a arte do mapa do jogo e as capturas de tela
+são da Rockstar Games / Take-Two.
+
+## Missões e itens perdíveis
 
 ```jsonc
-{
-  "chapters": [{ "id": "cap-1", "title": "Capítulo 1", "missions": [
-    { "id": "m-a", "title": "…", "detail": "…",
-      "saveNames": ["nome exato que aparece no save"],
-      "missablesChecked": true,   // false => "Não verificado"
-      "x": 230, "y": 260 }        // posição no mapa (opcional)
-  ]}],
-  "items": [
-    { "id": "i-03", "category": "colecionavel", "title": "…", "detail": "…", "x": 390, "y": 560,
-      "disappearsAfter": "m-b",   // some quando essa missão é concluída
-      "availableAfter": "m-c" }   // só aparece depois dessa missão
-  ]
-}
+// src/data/missions.json
+{ "chapters": [{ "id": "cap-1", "title": "Capítulo 1", "missions": [
+  { "id": "m-a", "title": "…", "detail": "…",
+    "saveNames": ["nome exato que aparece no save"],
+    "missablesChecked": true }   // false => "Não verificado"
+]}]}
+
+// src/data/missables.json — liga locais do mapa às missões
+{ "items": {
+  "<id do local>": { "disappearsAfter": "m-b" },   // some quando essa missão é concluída
+  "<id do local>": { "availableAfter": "m-c" }     // só aparece depois dessa missão
+}}
 ```
+
+O Open GTA 6 Map não diz o que é perdível nem em que missão algo libera, então por enquanto `missables.json` está
+vazio e toda missão mostra **Não verificado**.
 
 ## Testes
 

@@ -37,7 +37,7 @@ function useSession() {
 
 function Shell({ session }) {
   const page = useHashPage()
-  const { state, error, clearError } = useProgress()
+  const { state, catalog, error, clearError } = useProgress()
   const Page = PAGES[page]
   return (
     <div className="app">
@@ -52,7 +52,7 @@ function Shell({ session }) {
           {error} <button className="link" onClick={clearError}>fechar</button>
         </div>
       )}
-      <main className={`page page--${page}`}>{state ? <Page /> : <p className="muted pad">Carregando…</p>}</main>
+      <main className={`page page--${page}`}>{state && catalog ? <Page /> : <p className="muted pad">Carregando…</p>}</main>
     </div>
   )
 }

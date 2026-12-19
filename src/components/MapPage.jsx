@@ -1,168 +1,273 @@
-import { useEffect, useMemo, useState } from 'react'
-import { CircleMarker, ImageOverlay, MapContainer, Popup, useMap } from 'react-leaflet'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { AttributionControl, MapContainer, Popup, TileLayer, ZoomControl, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import { useProgress } from '../lib/ProgressContext.jsx'
-import { itemState, missionStatus, nextMission } from '../lib/progress.js'
+import { itemState, nextMission } from '../lib/progress.js'
 import Hidden from './Hidden.jsx'
 import MissableWarning from './MissableWarning.jsx'
 
-// Fundo neutro (grade) até ligarmos o mapa real — nem o desenho da cidade vaza nada.
-function neutralBackground(w, h) {
-  const step = 50
-  let lines = ''
-  for (let x = 0; x <= w; x += step) lines += `<line x1="${x}" y1="0" x2="${x}" y2="${h}" stroke-width="${x % 250 ? 1 : 2}"/>`
-  for (let y = 0; y <= h; y += step) lines += `<line x1="0" y1="${y}" x2="${w}" y2="${y}" stroke-width="${y % 250 ? 1 : 2}"/>`
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="#241b33"/><g stroke="#3a2d52">${lines}</g></svg>`
-  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`
-}
+const FILTERS_KEY = 'diario-leonida:filtros-mapa'
+const STYLE_KEY = 'diario-leonida:estilo-mapa'
 
-const COLORS = {
-  colecionavel: '#f2726b',
-  atividade: '#7dd3c0',
-  missao: '#f5c26b',
-}
-
-const FILTERS = [
-  ['missao', 'Missões'],
-  ['colecionavel', 'Colecionáveis'],
-  ['atividade', 'Atividades'],
-  ['coletados', 'Mostrar coletados'],
-]
+// Dados em "unidades do mapa" (quadrado de 1024, y para baixo). No Leaflet CRS.Simple: [-y, x].
+const toLatLng = (it) => [-it.y, it.x]
 
 function focusFromHash() {
   return new URLSearchParams(location.hash.split('?')[1] ?? '').get('item')
 }
 
+function useStored(key, initial) {
+  const [v, setV] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem(key)) ?? initial
+    } catch {
+      return initial
+    }
+  })
+  useEffect(() => localStorage.setItem(key, JSON.stringify(v)), [key, v])
+  return [v, setV]
+}
+
+/** Desenha milhares de pins em canvas (bem mais leve que um componente React por pin). */
+function PinLayer({ items, colors, warnIds, focusId, onSelect }) {
+  const map = useMap()
+  const renderer = useMemo(() => L.canvas({ padding: 0.5, tolerance: 4 }), [])
+  const layerRef = useRef(null)
+
+  useEffect(() => {
+    const group = L.layerGroup().addTo(map)
+    layerRef.current = group
+    return () => group.remove()
+  }, [map])
+
+  useEffect(() => {
+    const group = layerRef.current
+    group.clearLayers()
+    for (const it of items) {
+      const color = colors[it.kind] ?? '#ffffff'
+      const done = it.state === 'collected'
+      const lost = it.state === 'lost'
+      const ring = warnIds.has(it.id) || it.id === focusId
+      L.circleMarker(toLatLng(it), {
+        renderer,
+        radius: it.id === focusId ? 9 : 6,
+        color: ring ? '#ffffff' : '#120d1a',
+        weight: ring ? 3 : 1,
+        fillColor: lost ? '#6b6178' : color,
+        fillOpacity: done || lost ? 0.3 : 0.95,
+        bubblingMouseEvents: false,
+      })
+        .on('click', () => onSelect(it.id))
+        .addTo(group)
+    }
+  }, [items, colors, warnIds, focusId, renderer, onSelect])
+
+  return null
+}
+
 function FlyTo({ target }) {
   const map = useMap()
   useEffect(() => {
-    if (target) map.flyTo([target.y, target.x], 1, { duration: 0.6 })
+    if (target) map.flyTo(toLatLng(target), Math.max(map.getZoom(), 3), { duration: 0.6 })
   }, [map, target])
   return null
 }
 
+function ItemPopup({ item, kind, onClose }) {
+  const { catalog, toggleItem } = useProgress()
+  const collected = item.state === 'collected'
+  const lost = item.state === 'lost'
+  const wide = window.matchMedia('(min-width: 1100px)').matches
+  return (
+    <Popup position={toLatLng(item)} eventHandlers={{ remove: onClose }} maxWidth={300}
+      autoPanPaddingTopLeft={wide ? [320, 40] : [16, 16]}
+      autoPanPaddingBottomRight={wide ? [300, 40] : [16, 16]}>
+      <p className="eyebrow">
+        {kind?.icon} {kind?.name ?? item.kind}
+        {item.area && ` · ${item.area}`}
+      </p>
+      <p className="popup__title">
+        <Hidden id={`item:${item.id}`} placeholder="Nome oculto">
+          {item.title}
+        </Hidden>
+      </p>
+      {(item.detail || item.screenshot) && (
+        <Hidden id={`item-detalhe:${item.id}`} placeholder="Dica e foto ocultas" inline={false}>
+          {item.type && <p className="muted small">{item.type}</p>}
+          {item.detail && <p className="small">{item.detail}</p>}
+          {item.screenshot && (
+            <img className="popup__shot" src={catalog.map.screenshots + item.screenshot} alt="" loading="lazy" />
+          )}
+        </Hidden>
+      )}
+      {item.edition && <p className="small warn-text">Só em edição especial ({item.edition})</p>}
+      {item.disappearsAfter && !collected && !lost && <p className="small warn-text">Pode sumir com o avanço da história</p>}
+      {lost ? (
+        <p className="small muted">Indisponível: a missão em que ele some já foi concluída.</p>
+      ) : (
+        <button className={`btn btn--small ${collected ? 'btn--ghost' : 'btn--primary'}`} onClick={() => toggleItem(item.id)}>
+          {collected ? 'Desmarcar' : 'Marcar como encontrado'}
+        </button>
+      )}
+    </Popup>
+  )
+}
+
 export default function MapPage() {
-  const { catalog, missions, state, toggleItem } = useProgress()
-  const { width, height } = catalog.map
-  const bounds = useMemo(() => [[0, 0], [height, width]], [width, height])
-  const bg = useMemo(() => neutralBackground(width, height), [width, height])
-  const [filters, setFilters] = useState({ missao: true, colecionavel: true, atividade: false, coletados: false })
-  const [filtersOpen, setFiltersOpen] = useState(true)
-  const [focusId, setFocusId] = useState(focusFromHash)
-  const next = nextMission(missions, state.lastMissionId)
-  const warnIds = new Set(catalog.items.filter((i) => next && i.disappearsAfter === next.id).map((i) => i.id))
+  const { catalog, missions, state } = useProgress()
+  const { kinds, groups, map: mapInfo, source } = catalog
+  const b = mapInfo.bounds
+  const bounds = useMemo(() => L.latLngBounds([-b.maxY, b.minX], [-b.minY, b.maxX]), [b])
+
+  const [enabled, setEnabled] = useStored(FILTERS_KEY, [])
+  const [showFound, setShowFound] = useStored(FILTERS_KEY + ':encontrados', false)
+  const [style, setStyle] = useStored(STYLE_KEY, 'night')
+  const narrow = () => window.matchMedia('(max-width: 760px)').matches
+  const [panelOpen, setPanelOpen] = useState(() => !narrow())
+  const [openGroups, setOpenGroups] = useState(() => new Set([groups[0]]))
+  const [selectedId, setSelectedId] = useState(focusFromHash)
 
   useEffect(() => {
-    const on = () => setFocusId(focusFromHash())
+    const on = () => setSelectedId(focusFromHash())
     addEventListener('hashchange', on)
     return () => removeEventListener('hashchange', on)
   }, [])
-  const focus = catalog.items.find((i) => i.id === focusId)
 
-  const items = catalog.items
-    .map((it) => ({ ...it, state: itemState(missions, it, state.lastMissionId, state.collected) }))
-    .filter((it) => filters[it.category] && it.state !== 'locked')
-    .filter((it) => filters.coletados || it.state !== 'collected' || it.id === focusId)
+  const next = nextMission(missions, state.lastMissionId)
+  const warnIds = useMemo(
+    () => new Set(catalog.items.filter((i) => next && i.disappearsAfter === next.id).map((i) => i.id)),
+    [catalog, next],
+  )
+  const colors = useMemo(() => Object.fromEntries(kinds.map((k) => [k.key, k.color])), [kinds])
+  const enabledSet = useMemo(() => new Set(enabled), [enabled])
 
-  // Só mostra pins de missões já feitas e da próxima (posições futuras também são spoiler).
-  const missionPins = filters.missao
-    ? missions.filter((m) => m.x != null && missionStatus(missions, m, state.lastMissionId) !== 'future')
-    : []
+  const counts = useMemo(() => {
+    const c = {}
+    for (const it of catalog.items) {
+      const k = (c[it.kind] ??= { total: 0, done: 0 })
+      k.total++
+      if (state.collected.has(it.id)) k.done++
+    }
+    return c
+  }, [catalog, state.collected])
+
+  const withState = useMemo(
+    () => catalog.items.map((it) => ({ ...it, state: itemState(missions, it, state.lastMissionId, state.collected) })),
+    [catalog, missions, state.lastMissionId, state.collected],
+  )
+  const visible = useMemo(
+    () =>
+      withState.filter(
+        (it) =>
+          it.id === selectedId ||
+          (enabledSet.has(it.kind) && it.state !== 'locked' && (showFound || it.state !== 'collected')),
+      ),
+    [withState, enabledSet, showFound, selectedId],
+  )
+  const selected = selectedId ? withState.find((i) => i.id === selectedId) : null
+  // No celular o painel cobre o mapa: fecha ao escolher um pin.
+  const selectPin = useCallback((id) => {
+    setSelectedId(id)
+    if (narrow()) setPanelOpen(false)
+  }, [])
+
+  const toggleKind = (key) => setEnabled((e) => (e.includes(key) ? e.filter((k) => k !== key) : [...e, key]))
+  const setGroup = (group, on) => {
+    const keys = kinds.filter((k) => k.group === group).map((k) => k.key)
+    setEnabled((e) => (on ? [...new Set([...e, ...keys])] : e.filter((k) => !keys.includes(k))))
+  }
 
   return (
     <div className="map-page">
       <MapContainer
         crs={L.CRS.Simple}
         bounds={bounds}
-        maxBounds={[[-200, -200], [height + 200, width + 200]]}
-        minZoom={-2}
-        maxZoom={2}
-        zoomSnap={0.25}
+        maxBounds={bounds.pad(0.25)}
+        minZoom={0}
+        maxZoom={7}
+        zoomSnap={0.5}
         className="map"
         attributionControl={false}
+        zoomControl={false}
       >
-        <ImageOverlay url={bg} bounds={bounds} />
-        <FlyTo target={focus} />
-
-        {missionPins.map((m) => {
-          const st = missionStatus(missions, m, state.lastMissionId)
-          return (
-            <CircleMarker
-              key={m.id}
-              center={[m.y, m.x]}
-              radius={st === 'next' ? 11 : 7}
-              pathOptions={{ color: COLORS.missao, fillColor: COLORS.missao, fillOpacity: st === 'next' ? 0.9 : 0.35, weight: 2 }}
-            >
-              <Popup>
-                <p className="eyebrow">{st === 'next' ? 'Próxima missão' : 'Missão concluída'}</p>
-                <strong>
-                  {st === 'done' ? m.title : <Hidden id={`missao:${m.id}`} placeholder="Próxima missão">{m.title}</Hidden>}
-                </strong>
-              </Popup>
-            </CircleMarker>
-          )
-        })}
-
-        {items.map((it) => {
-          const color = COLORS[it.category]
-          const collected = it.state === 'collected'
-          const lost = it.state === 'lost'
-          const warn = warnIds.has(it.id) && !collected
-          return (
-            <CircleMarker
-              key={it.id}
-              center={[it.y, it.x]}
-              radius={it.id === focusId ? 10 : 7}
-              pathOptions={{
-                color: warn || it.id === focusId ? '#ffffff' : color,
-                weight: warn || it.id === focusId ? 3 : 1.5,
-                fillColor: lost ? '#6b6178' : color,
-                fillOpacity: collected || lost ? 0.25 : 0.9,
-                dashArray: lost ? '3 3' : undefined,
-              }}
-            >
-              <Popup>
-                <p className="eyebrow">
-                  {it.category === 'atividade' ? 'Atividade' : 'Colecionável'}
-                  {collected && ' · coletado'}
-                  {lost && ' · indisponível'}
-                </p>
-                <p>
-                  <strong>
-                    <Hidden id={`item:${it.id}`} placeholder="Item oculto">
-                      {it.title}
-                    </Hidden>
-                  </strong>
-                </p>
-                <Hidden id={`item-detalhe:${it.id}`} placeholder="Detalhe oculto" inline={false}>
-                  <p className="muted small">{it.detail}</p>
-                </Hidden>
-                {warn && <p className="warn-text small">Some depois da próxima missão</p>}
-                {!lost && (
-                  <button className={`btn btn--small ${collected ? 'btn--ghost' : 'btn--primary'}`} onClick={() => toggleItem(it.id)}>
-                    {collected ? 'Desmarcar' : 'Marcar como coletado'}
-                  </button>
-                )}
-              </Popup>
-            </CircleMarker>
-          )
-        })}
+        <ZoomControl position="bottomright" />
+        <TileLayer
+          key={style}
+          url={mapInfo.tiles.replace('{style}', style)}
+          tileSize={256}
+          maxNativeZoom={mapInfo.maxNativeZoom}
+          maxZoom={7}
+          noWrap
+          bounds={bounds}
+        />
+        <AttributionControl
+          position="bottomleft"
+          prefix={`Mapa e dados: <a href="${source.url}" target="_blank" rel="noreferrer">${source.name}</a> (${source.license}, adaptado) · GTA © Rockstar Games`}
+        />
+        <PinLayer items={visible} colors={colors} warnIds={warnIds} focusId={selectedId} onSelect={selectPin} />
+        <FlyTo target={focusFromHash() === selectedId ? selected : null} />
+        {selected && (
+          <ItemPopup key={selected.id} item={selected} kind={catalog.kindByKey[selected.kind]} onClose={() => setSelectedId((cur) => (cur === selected.id ? null : cur))} />
+        )}
       </MapContainer>
 
-      <div className="map-panel map-panel--filters">
-        <button className="map-panel__toggle" onClick={() => setFiltersOpen((o) => !o)} aria-expanded={filtersOpen}>
-          <span>Filtros</span>
-          <span aria-hidden="true">{filtersOpen ? '▴' : '▾'}</span>
+      <div className={`map-panel map-panel--filters ${panelOpen ? 'is-open' : ''}`}>
+        <button className="map-panel__toggle" onClick={() => setPanelOpen((o) => !o)} aria-expanded={panelOpen}>
+          <span>
+            Filtros {enabled.length > 0 && <span className="chip">{enabled.length}</span>}
+          </span>
+          <span aria-hidden="true">{panelOpen ? '▴' : '▾'}</span>
         </button>
-        {filtersOpen && (
+        {panelOpen && (
           <div className="map-panel__body">
-            {FILTERS.map(([key, label]) => (
-              <label key={key} className="check">
-                <input type="checkbox" checked={filters[key]} onChange={(e) => setFilters((f) => ({ ...f, [key]: e.target.checked }))} />
-                {key !== 'coletados' && <span className="dot" style={{ background: COLORS[key] }} />}
-                {label}
+            <div className="row row--tight">
+              <label className="check">
+                <input type="checkbox" checked={showFound} onChange={(e) => setShowFound(e.target.checked)} />
+                Mostrar encontrados
               </label>
-            ))}
+              <button className="link link--small" onClick={() => setStyle(style === 'night' ? 'day' : 'night')}>
+                {style === 'night' ? 'Mapa de dia' : 'Mapa de noite'}
+              </button>
+            </div>
+            {enabled.length === 0 && <p className="small muted">Escolha o que mostrar no mapa.</p>}
+            {groups.map((g) => {
+              const gk = kinds.filter((k) => k.group === g)
+              const on = gk.filter((k) => enabledSet.has(k.key)).length
+              const open = openGroups.has(g)
+              return (
+                <section key={g} className="filter-group">
+                  <div className="filter-group__head">
+                    <button
+                      className="filter-group__name"
+                      aria-expanded={open}
+                      onClick={() =>
+                        setOpenGroups((s) => {
+                          const n = new Set(s)
+                          n.has(g) ? n.delete(g) : n.add(g)
+                          return n
+                        })
+                      }
+                    >
+                      {open ? '▾' : '▸'} {g} <span className="muted small">{on > 0 && `${on}/${gk.length}`}</span>
+                    </button>
+                    <button className="link link--small" onClick={() => setGroup(g, on < gk.length)}>
+                      {on < gk.length ? 'Todos' : 'Nenhum'}
+                    </button>
+                  </div>
+                  {open &&
+                    gk.map((k) => (
+                      <label key={k.key} className="check check--kind">
+                        <input type="checkbox" checked={enabledSet.has(k.key)} onChange={() => toggleKind(k.key)} />
+                        <span className="dot" style={{ background: k.color }} />
+                        <span className="check__label">{k.name}</span>
+                        <span className="muted small">
+                          {counts[k.key]?.done ?? 0}/{counts[k.key]?.total ?? 0}
+                        </span>
+                      </label>
+                    ))}
+                </section>
+              )
+            })}
           </div>
         )}
       </div>

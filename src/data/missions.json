@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "note": "Missões FICTÍCIAS para testar o fluxo sem spoilers. Trocar pelo catálogo real depois.",
+  "chapters": [
+    {
+      "id": "cap-1",
+      "title": "Capítulo 1",
+      "missions": [
+        {
+          "id": "m-a",
+          "title": "Missão A",
+          "detail": "Registrar e acompanhar o seu progresso nesta missão.",
+          "saveNames": [
+            "Missão A"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "m-b",
+          "title": "Missão B",
+          "detail": "Registrar e acompanhar o seu progresso nesta missão.",
+          "saveNames": [
+            "Missão B"
+          ],
+          "missablesChecked": false
+        },
+        {
+          "id": "m-c",
+          "title": "Missão C",
+          "detail": "Missão de teste com itens verificados.",
+          "saveNames": [
+            "Missão C"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "m-d",
+          "title": "Missão D",
+          "detail": "Fim do capítulo de teste.",
+          "saveNames": [
+            "Missão D"
+          ],
+          "missablesChecked": true
+        }
+      ]
+    },
+    {
+      "id": "cap-2",
+      "title": "Capítulo 2",
+      "missions": [
+        {
+          "id": "m-e",
+          "title": "Missão E",
+          "detail": "Começo do segundo capítulo de teste.",
+          "saveNames": [
+            "Missão E"
+          ],
+          "missablesChecked": false
+        },
+        {
+          "id": "m-f",
+          "title": "Missão F",
+          "detail": "Missão de teste.",
+          "saveNames": [
+            "Missão F"
+          ],
+          "missablesChecked": false
+        },
+        {
+          "id": "m-g",
+          "title": "Missão G",
+          "detail": "Missão de teste.",
+          "saveNames": [
+            "Missão G"
+          ],
+          "missablesChecked": false
+        },
+        {
+          "id": "m-h",
+          "title": "Missão H",
+          "detail": "Última missão do catálogo de teste.",
+          "saveNames": [
+            "Missão H"
+          ],
+          "missablesChecked": false
+        }
+      ]
+    }
+  ]
+}

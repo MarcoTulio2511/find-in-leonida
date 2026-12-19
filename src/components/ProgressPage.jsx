@@ -1,5 +1,5 @@
 import { useProgress } from '../lib/ProgressContext.jsx'
-import { CATEGORY_LABEL, stats } from '../lib/progress.js'
+import { stats } from '../lib/progress.js'
 import SaveFolderPanel from './SaveFolderPanel.jsx'
 
 function Bar({ icon, label, done, total, unit, extra }) {
@@ -31,16 +31,69 @@ const ICONS = {
       <circle cx="12" cy="12" r="1.5" />
     </svg>
   ),
-  colecionavel: (
+  completion: (
+    <svg viewBox="0 0 24 24" className="ico">
+      <path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" />
+    </svg>
+  ),
+  'Colecionáveis': (
     <svg viewBox="0 0 24 24" className="ico">
       <path d="M12 2l10 10-10 10L2 12z" />
     </svg>
   ),
-  atividade: (
+  Atividades: (
     <svg viewBox="0 0 24 24" className="ico">
       <path d="M3 12h4l3-8 4 16 3-8h4" />
     </svg>
   ),
+  Crime: (
+    <svg viewBox="0 0 24 24" className="ico">
+      <rect x="4" y="10" width="16" height="11" rx="2" />
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+    </svg>
+  ),
+  Outros: (
+    <svg viewBox="0 0 24 24" className="ico">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 8v5M12 16.5v.5" />
+    </svg>
+  ),
+}
+
+function KindTable({ catalog, s }) {
+  return (
+    <details className="card kinds">
+      <summary>Por categoria</summary>
+      {catalog.groups.map((g) => (
+        <div key={g} className="kinds__group">
+          <h3 className="eyebrow">{g}</h3>
+          <ul>
+            {catalog.kinds
+              .filter((k) => k.group === g)
+              .map((k) => {
+                const c = s.byKind[k.key] ?? { done: 0, total: 0 }
+                const pct = c.total ? (c.done / c.total) * 100 : 0
+                return (
+                  <li key={k.key} className="kinds__row">
+                    <span className="dot" style={{ background: k.color }} />
+                    <span className="kinds__name">
+                      {k.name}
+                      {k.completion && <span className="chip" title="Conta para os 100%">100%</span>}
+                    </span>
+                    <span className="bar bar--thin">
+                      <span style={{ width: `${pct}%` }} />
+                    </span>
+                    <span className="muted small kinds__num">
+                      {c.done}/{c.total}
+                    </span>
+                  </li>
+                )
+              })}
+          </ul>
+        </div>
+      ))}
+    </details>
+  )
 }
 
 const KIND_TEXT = {
@@ -54,7 +107,7 @@ export default function ProgressPage() {
   const { catalog, missions, state } = useProgress()
   const s = stats(catalog, missions, state.lastMissionId, state.collected)
   const findTitle = (id) =>
-    missions.find((m) => m.id === id)?.title ?? catalog.items.find((i) => i.id === id)?.title ?? id
+    missions.find((m) => m.id === id)?.title ?? catalog.itemById.get(id)?.title ?? id
 
   return (
     <>
@@ -63,18 +116,30 @@ export default function ProgressPage() {
         <div>
           <section className="card stats">
             <Bar icon={ICONS.missoes} label="Missões" done={s.missions.done} total={s.missions.total} unit="missões" />
-            {Object.entries(s.byCategory).map(([cat, c]) => (
-              <Bar
-                key={cat}
-                icon={ICONS[cat]}
-                label={CATEGORY_LABEL[cat] ?? cat}
-                done={c.done}
-                total={c.total}
-                unit={(CATEGORY_LABEL[cat] ?? cat).toLowerCase()}
-                extra={c.lost > 0 && <p className="small warn-text">{c.lost} ficou(aram) indisponível(is)</p>}
-              />
-            ))}
+            <Bar
+              icon={ICONS.completion}
+              label="Checklist 100%"
+              done={s.completion.done}
+              total={s.completion.total}
+              unit="itens"
+              extra={s.completion.lost > 0 && <p className="small warn-text">{s.completion.lost} ficou(aram) indisponível(is)</p>}
+            />
+            {catalog.groups.map((g) => {
+              const c = s.byGroup[g] ?? { done: 0, total: 0, lost: 0 }
+              return (
+                <Bar
+                  key={g}
+                  icon={ICONS[g]}
+                  label={g}
+                  done={c.done}
+                  total={c.total}
+                  unit="locais"
+                  extra={c.lost > 0 && <p className="small warn-text">{c.lost} ficou(aram) indisponível(is)</p>}
+                />
+              )
+            })}
           </section>
+          <KindTable catalog={catalog} s={s} />
 
           <h2 className="section-title">Atividade recente</h2>
           {state.activity.length === 0 ? (

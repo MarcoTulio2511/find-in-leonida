@@ -1,8 +1,37 @@
 // Regras de progresso puras (sem React, sem rede) — fáceis de testar.
 
-export const CATEGORY_LABEL = {
-  colecionavel: 'Colecionáveis',
-  atividade: 'Atividades',
+/**
+ * Junta missões (estáticas), dados do mapa (Open GTA 6 Map) e ligações de perdíveis num catálogo só.
+ * Itens normalizados: { id, kind, group, title, type, detail, area, x, y, screenshot, edition,
+ *                      disappearsAfter?, availableAfter? }
+ */
+export function buildCatalog(missionsData, mapData, missables = {}) {
+  const kinds = mapData.kinds
+  const kindByKey = Object.fromEntries(kinds.map((k) => [k.key, k]))
+  const items = mapData.items.map((it) => ({
+    id: it.id,
+    kind: it.k,
+    group: kindByKey[it.k]?.group ?? 'Outros',
+    title: it.n,
+    type: it.t,
+    detail: it.d,
+    area: it.a,
+    x: it.x,
+    y: it.y,
+    screenshot: it.s,
+    edition: it.e,
+    ...missables[it.id],
+  }))
+  return {
+    chapters: missionsData.chapters,
+    kinds,
+    kindByKey,
+    groups: [...new Set(kinds.map((k) => k.group))],
+    items,
+    itemById: new Map(items.map((i) => [i.id, i])),
+    map: mapData.map,
+    source: mapData.source,
+  }
 }
 
 /** Lista linear de missões, na ordem da história, com capítulo e índice. */
@@ -61,15 +90,21 @@ export function missableWarning(catalog, mission, collected) {
 
 export function stats(catalog, missions, lastId, collected) {
   const done = missionIndex(missions, lastId) + 1
-  const byCategory = {}
-  for (const item of catalog.items) {
-    const c = (byCategory[item.category] ??= { total: 0, done: 0, lost: 0 })
+  const byGroup = {}
+  const byKind = {}
+  const completion = { total: 0, done: 0, lost: 0 }
+  const add = (c, state) => {
     c.total++
-    const state = itemState(missions, item, lastId, collected)
     if (state === 'collected') c.done++
     if (state === 'lost') c.lost++
   }
-  return { missions: { total: missions.length, done }, byCategory }
+  for (const item of catalog.items) {
+    const state = itemState(missions, item, lastId, collected)
+    add((byGroup[item.group] ??= { total: 0, done: 0, lost: 0 }), state)
+    add((byKind[item.kind] ??= { total: 0, done: 0, lost: 0 }), state)
+    if (catalog.kindByKey?.[item.kind]?.completion) add(completion, state)
+  }
+  return { missions: { total: missions.length, done }, byGroup, byKind, completion }
 }
 
 // ---------- Leitura do save ----------
