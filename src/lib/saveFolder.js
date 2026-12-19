@@ -1,6 +1,6 @@
 // Leitura da pasta de saves pelo navegador (File System Access API — Chrome/Edge no PC).
 // Nada sai do computador: o arquivo é lido localmente; só a missão identificada vai pro Supabase.
-import { findMissionInText, findPercent } from './progress.js'
+import { findMissionInText } from './progress.js'
 
 export const isSupported = typeof window !== 'undefined' && 'showDirectoryPicker' in window
 
@@ -88,13 +88,14 @@ export async function scanFolder(handle, missions) {
     const texts = [path]
     if (file.size <= MAX_BYTES) texts.push(...decodeAll(await file.arrayBuffer()))
     for (const text of texts) {
-      const found = findMissionInText(missions, text)
+      // No conteúdo, exige o formato do menu ("Nome (17%)") para não pegar nomes soltos.
+      const found = findMissionInText(missions, text, { requirePercent: text !== path })
       if (found) {
         report.match = {
           path,
           modified: file.lastModified,
           missionId: found.mission.id,
-          percent: text === path ? findPercent(path) : null,
+          percent: found.percent,
           where: text === path ? 'nome do arquivo' : 'conteúdo',
         }
         return report

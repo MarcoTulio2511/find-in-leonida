@@ -15,7 +15,7 @@ function loadCatalog() {
       if (!r.ok) throw new Error(`Não consegui carregar os dados do mapa (HTTP ${r.status}).`)
       return r.json()
     })
-    .then((mapData) => buildCatalog(missionsData, mapData, missables.items))
+    .then((mapData) => buildCatalog(missionsData, mapData, missables))
     .catch((e) => {
       catalogPromise = null
       throw e

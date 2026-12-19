@@ -31,6 +31,12 @@ const ICONS = {
       <circle cx="12" cy="12" r="1.5" />
     </svg>
   ),
+  missables: (
+    <svg viewBox="0 0 24 24" className="ico">
+      <path d="M12 3l10 18H2z" />
+      <path d="M12 10v5M12 18v.5" />
+    </svg>
+  ),
   completion: (
     <svg viewBox="0 0 24 24" className="ico">
       <path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" />
@@ -107,7 +113,7 @@ export default function ProgressPage() {
   const { catalog, missions, state } = useProgress()
   const s = stats(catalog, missions, state.lastMissionId, state.collected)
   const findTitle = (id) =>
-    missions.find((m) => m.id === id)?.title ?? catalog.itemById.get(id)?.title ?? id
+    missions.find((m) => m.id === id)?.title ?? catalog.itemById.get(id)?.title ?? catalog.missableById.get(id?.replace(/^perdivel:/, ''))?.title ?? id
 
   return (
     <>
@@ -123,6 +129,20 @@ export default function ProgressPage() {
               total={s.completion.total}
               unit="itens"
               extra={s.completion.lost > 0 && <p className="small warn-text">{s.completion.lost} ficou(aram) indisponível(is)</p>}
+            />
+            <Bar
+              icon={ICONS.missables}
+              label="Perdíveis resolvidos"
+              done={s.missables.done}
+              total={s.missables.total}
+              unit="itens"
+              extra={
+                s.missables.lost > 0 && (
+                  <p className="small warn-text">
+                    {s.missables.lost} ficou(aram) para trás. Segundo o guia, nada disso conta para os 100%.
+                  </p>
+                )
+              }
             />
             {catalog.groups.map((g) => {
               const c = s.byGroup[g] ?? { done: 0, total: 0, lost: 0 }

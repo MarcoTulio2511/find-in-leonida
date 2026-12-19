@@ -5,8 +5,15 @@
  * Itens normalizados: { id, kind, group, title, type, detail, area, x, y, screenshot, edition,
  *                      disappearsAfter?, availableAfter? }
  */
-export function buildCatalog(missionsData, mapData, missables = {}) {
+export function buildCatalog(missionsData, mapData, missablesData = { entries: [] }) {
   const kinds = mapData.kinds
+  const missables = missablesData.entries ?? []
+  // Pontos do mapa ligados a um perdível somem quando a missão do perdível é concluída.
+  const linked = {}
+  for (const e of missables) {
+    if (e.temporary) continue
+    for (const id of e.mapIds ?? []) linked[id] ??= { disappearsAfter: e.lostAt, missableId: e.id }
+  }
   const kindByKey = Object.fromEntries(kinds.map((k) => [k.key, k]))
   const items = mapData.items.map((it) => ({
     id: it.id,
@@ -20,10 +27,14 @@ export function buildCatalog(missionsData, mapData, missables = {}) {
     y: it.y,
     screenshot: it.s,
     edition: it.e,
-    ...missables[it.id],
+    ...linked[it.id],
   }))
   return {
     chapters: missionsData.chapters,
+    missables,
+    missableById: new Map(missables.map((e) => [e.id, e])),
+    missionsSource: missionsData.source,
+    missablesSource: missablesData.source,
     kinds,
     kindByKey,
     groups: [...new Set(kinds.map((k) => k.group))],
@@ -75,17 +86,54 @@ export function itemState(missions, item, lastId, collected) {
   return 'available'
 }
 
+// ---------- Perdíveis ----------
+
+/** Chave usada em `collected` para marcar um perdível como resolvido. */
+export const missableKey = (id) => `perdivel:${id}`
+
+/** Resolvido = marcado à mão, ou todos os pontos do mapa ligados a ele foram encontrados. */
+export function missableDone(entry, collected) {
+  if (collected.has(missableKey(entry.id))) return true
+  return Boolean(entry.mapIds?.length) && entry.mapIds.every((id) => collected.has(id))
+}
+
 /**
- * O que você perde se concluir `mission` agora.
- * `verified` = alguém conferiu a lista de perdíveis dessa missão.
- * Se não foi conferida, o site mostra "Não verificado", nunca "pode seguir tranquilo".
+ * O que some ao jogar `mission`: `before` (resolver antes de começar) e `during` (dentro da missão).
+ * `verified` = a lista de perdíveis dessa missão foi conferida.
+ * Se não foi, o site mostra "Não verificado", nunca "pode seguir tranquilo".
  */
 export function missableWarning(catalog, mission, collected) {
   if (!mission) return null
-  const items = catalog.items.filter(
-    (it) => it.disappearsAfter === mission.id && !collected.has(it.id),
-  )
-  return { verified: Boolean(mission.missablesChecked), items }
+  const all = catalog.missables.filter((e) => e.lostAt === mission.id)
+  const pending = all.filter((e) => !missableDone(e, collected))
+  return {
+    verified: Boolean(mission.missablesChecked),
+    all,
+    pending,
+    before: pending.filter((e) => !e.during),
+    during: pending.filter((e) => e.during),
+    notes: mission.notes ?? [],
+  }
+}
+
+/** Perdíveis pendentes até o fim do capítulo da próxima missão, na ordem em que somem. */
+export function chapterPending(catalog, missions, lastId, collected) {
+  const next = nextMission(missions, lastId)
+  if (!next) return null
+  const last = missionIndex(missions, lastId)
+  const pending = catalog.missables
+    .map((e) => ({ ...e, mission: missions[missionIndex(missions, e.lostAt)] }))
+    .filter((e) => e.mission && e.mission.index > last && e.mission.chapterId === next.chapterId)
+    .filter((e) => !missableDone(e, collected))
+    .sort((a, b) => a.mission.index - b.mission.index)
+  return { chapterId: next.chapterId, chapterTitle: next.chapterTitle, pending }
+}
+
+/** 'done' | 'lost' | 'pending' (temporários nunca ficam 'lost'). */
+export function missableState(missions, entry, lastId, collected) {
+  if (missableDone(entry, collected)) return 'done'
+  if (!entry.temporary && missionIndex(missions, entry.lostAt) <= missionIndex(missions, lastId)) return 'lost'
+  return 'pending'
 }
 
 export function stats(catalog, missions, lastId, collected) {
@@ -104,7 +152,15 @@ export function stats(catalog, missions, lastId, collected) {
     add((byKind[item.kind] ??= { total: 0, done: 0, lost: 0 }), state)
     if (catalog.kindByKey?.[item.kind]?.completion) add(completion, state)
   }
-  return { missions: { total: missions.length, done }, byGroup, byKind, completion }
+  const missables = { total: 0, done: 0, lost: 0 }
+  for (const e of catalog.missables ?? []) {
+    if (e.temporary) continue
+    const st = missableState(missions, e, lastId, collected)
+    missables.total++
+    if (st === 'done') missables.done++
+    if (st === 'lost') missables.lost++
+  }
+  return { missions: { total: missions.length, done }, byGroup, byKind, completion, missables }
 }
 
 // ---------- Leitura do save ----------
@@ -113,20 +169,33 @@ function normalize(text) {
   return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
 }
 
+const escapeRe = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
 /**
  * Procura nomes de missões do catálogo dentro de um texto (nome do arquivo,
  * metadados ou conteúdo decodificado). Se achar mais de uma, fica com a mais
- * avançada na história. Retorna { mission, matched } ou null.
+ * avançada na história. Retorna { mission, matched, percent } ou null.
+ * Com `requirePercent`, só aceita o nome seguido de "(NN%)", como no menu de
+ * carregar: evita falso positivo quando o nome aparece solto no conteúdo do save.
  */
-export function findMissionInText(missions, text) {
+export function findMissionInText(missions, text, { requirePercent = false } = {}) {
   if (!text) return null
   const haystack = normalize(text)
   let best = null
   for (const mission of missions) {
     for (const name of mission.saveNames ?? [mission.title]) {
-      if (name && haystack.includes(normalize(name))) {
-        if (!best || mission.index > best.mission.index) best = { mission, matched: name }
+      if (!name) continue
+      const n = normalize(name)
+      let hit = false
+      let percent = null
+      if (requirePercent) {
+        const m = new RegExp(`${escapeRe(n)}\\s*\\((\\d{1,3})\\s*%\\)`).exec(haystack)
+        if (m) [hit, percent] = [true, Number(m[1])]
+      } else if (haystack.includes(n)) {
+        hit = true
+        percent = findPercent(text)
       }
+      if (hit && (!best || mission.index > best.mission.index)) best = { mission, matched: name, percent }
     }
   }
   return best

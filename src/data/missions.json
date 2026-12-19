@@ -1,44 +1,281 @@
 {
-  "version": 1,
-  "note": "Missões FICTÍCIAS para testar o fluxo sem spoilers. Trocar pelo catálogo real depois.",
+  "version": 2,
+  "source": {
+    "name": "VI Field Guide",
+    "url": "https://vifieldguide.com/walkthrough/",
+    "note": "Ordem, capítulos, desbloqueios e avisos conferidos no VI Field Guide em 19/12/2026. Textos resumidos em pt-BR."
+  },
   "chapters": [
     {
       "id": "cap-1",
       "title": "Capítulo 1",
       "missions": [
         {
-          "id": "m-a",
-          "title": "Missão A",
-          "detail": "Registrar e acompanhar o seu progresso nesta missão.",
+          "id": "prologue",
+          "no": 1,
+          "title": "Prologue",
+          "who": "Lucia",
           "saveNames": [
-            "Missão A"
+            "Prologue"
           ],
           "missablesChecked": true
         },
         {
-          "id": "m-b",
-          "title": "Missão B",
-          "detail": "Registrar e acompanhar o seu progresso nesta missão.",
+          "id": "gone-fishing",
+          "no": 2,
+          "title": "Gone Fishing",
+          "who": "Jason",
           "saveNames": [
-            "Missão B"
+            "Gone Fishing"
           ],
-          "missablesChecked": false
+          "missablesChecked": true,
+          "unlocks": [
+            "Casa do Jason em Key Lento",
+            "Modo foco e perfil criminal"
+          ]
         },
         {
-          "id": "m-c",
-          "title": "Missão C",
-          "detail": "Missão de teste com itens verificados.",
+          "id": "gear-up",
+          "no": 3,
+          "title": "Gear Up",
+          "who": "Jason",
           "saveNames": [
-            "Missão C"
+            "Gear Up"
           ],
           "missablesChecked": true
         },
         {
-          "id": "m-d",
-          "title": "Missão D",
-          "detail": "Fim do capítulo de teste.",
+          "id": "just-a-scratch",
+          "no": 4,
+          "title": "Just a Scratch",
+          "who": "Jason",
           "saveNames": [
-            "Missão D"
+            "Just a Scratch"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "lab-fees",
+          "no": 5,
+          "title": "Lab Fees",
+          "who": "Jason",
+          "saveNames": [
+            "Lab Fees"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "Depósito do Brian como receptador"
+          ]
+        },
+        {
+          "id": "unwanted-attention",
+          "no": 6,
+          "title": "Unwanted Attention",
+          "who": "Jason",
+          "saveNames": [
+            "Unwanted Attention"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "App de rádio da polícia"
+          ]
+        },
+        {
+          "id": "pipework",
+          "no": 7,
+          "title": "Pipework",
+          "who": "Jason",
+          "saveNames": [
+            "Pipework"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "hey-arnold",
+          "no": 8,
+          "title": "Hey Arnold!",
+          "who": "Jason",
+          "saveNames": [
+            "Hey Arnold!"
+          ],
+          "missablesChecked": true,
+          "choice": true
+        },
+        {
+          "id": "island-dreams",
+          "no": 9,
+          "title": "Island Dreams",
+          "who": "Jason",
+          "saveNames": [
+            "Island Dreams"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "Mergulhos de tesouro do Kenton"
+          ]
+        },
+        {
+          "id": "feng-shui",
+          "no": 10,
+          "title": "Feng Shui",
+          "who": "Jason",
+          "saveNames": [
+            "Feng Shui"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "Videogames na TV de casa",
+            "Desafio de pesca do Cal"
+          ]
+        },
+        {
+          "id": "coming-home",
+          "no": 11,
+          "title": "Coming Home",
+          "who": "Jason",
+          "saveNames": [
+            "Coming Home"
+          ],
+          "missablesChecked": true,
+          "choice": true,
+          "notes": [
+            {
+              "type": "carry",
+              "text": "O colar volta a aparecer no Capítulo 2."
+            }
+          ]
+        },
+        {
+          "id": "buck-me",
+          "no": 12,
+          "title": "Buck Me",
+          "who": "Jason",
+          "saveNames": [
+            "Buck Me"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "App BuckMe e Poupança da Família",
+            "Depósitos em caixas eletrônicos"
+          ]
+        },
+        {
+          "id": "clean-up-after-donnie",
+          "no": 13,
+          "title": "Clean Up After Donnie",
+          "who": "Jason",
+          "saveNames": [
+            "Clean Up After Donnie",
+            "Pacote do Donnie"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "Trailer do Donnie como receptador"
+          ]
+        },
+        {
+          "id": "down-to-earth",
+          "no": 14,
+          "title": "Down to Earth",
+          "who": "Jason",
+          "saveNames": [
+            "Down to Earth"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "Meditação com a Lucia",
+            "Recuperar as drogas perdidas (opcional, Jason)"
+          ]
+        },
+        {
+          "id": "clear-skies",
+          "no": 15,
+          "title": "Clear Skies",
+          "who": "Jason",
+          "saveNames": [
+            "Clear Skies"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "day-release",
+          "no": 16,
+          "title": "Day Release",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Day Release"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "Clock Out (opcional, Jason, com horário)"
+          ]
+        },
+        {
+          "id": "swamped",
+          "no": 17,
+          "title": "Swamped",
+          "who": "Jason",
+          "saveNames": [
+            "Swamped"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "Drogas perdidas do Donnie (opcional, Jason)"
+          ]
+        },
+        {
+          "id": "don-gone",
+          "no": 18,
+          "title": "Don Gone",
+          "who": "Jason",
+          "saveNames": [
+            "Don Gone"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "recalibration",
+          "no": 19,
+          "title": "Recalibration",
+          "who": "Jason",
+          "saveNames": [
+            "Recalibration"
+          ],
+          "missablesChecked": true,
+          "notes": [
+            {
+              "type": "noReturn",
+              "text": "Ponto sem volta: salve num slot separado e deposite seu dinheiro antes. Depois dela a história segue sem mundo aberto até o fim do capítulo."
+            }
+          ]
+        },
+        {
+          "id": "tourist-trap",
+          "no": 20,
+          "title": "Tourist Trap",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Tourist Trap"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "home-sweet-home",
+          "no": 21,
+          "title": "Home Sweet Home",
+          "who": "Lucia",
+          "saveNames": [
+            "Home Sweet Home"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "discharge-time",
+          "no": 22,
+          "title": "Discharge Time",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Discharge Time"
           ],
           "missablesChecked": true
         }
@@ -49,40 +286,883 @@
       "title": "Capítulo 2",
       "missions": [
         {
-          "id": "m-e",
-          "title": "Missão E",
-          "detail": "Começo do segundo capítulo de teste.",
+          "id": "whats-in-the-bag",
+          "no": 23,
+          "title": "What's in the Bag?",
+          "who": "Lucia",
           "saveNames": [
-            "Missão E"
+            "What's in the Bag?"
           ],
-          "missablesChecked": false
+          "missablesChecked": true
         },
         {
-          "id": "m-f",
-          "title": "Missão F",
-          "detail": "Missão de teste.",
+          "id": "ambulance-chaser",
+          "no": 24,
+          "title": "Ambulance Chaser",
+          "who": "Lucia",
           "saveNames": [
-            "Missão F"
+            "Ambulance Chaser"
           ],
-          "missablesChecked": false
+          "missablesChecked": true
         },
         {
-          "id": "m-g",
-          "title": "Missão G",
-          "detail": "Missão de teste.",
+          "id": "just-moved-in",
+          "no": 25,
+          "title": "Just Moved In",
+          "who": "Lucia",
           "saveNames": [
-            "Missão G"
+            "Just Moved In"
           ],
-          "missablesChecked": false
+          "missablesChecked": true
         },
         {
-          "id": "m-h",
-          "title": "Missão H",
-          "detail": "Última missão do catálogo de teste.",
+          "id": "girls-trip",
+          "no": 26,
+          "title": "Girls' Trip",
+          "who": "Lucia",
           "saveNames": [
-            "Missão H"
+            "Girls' Trip"
           ],
-          "missablesChecked": false
+          "missablesChecked": true,
+          "unlocks": [
+            "Pick Up A Gun (opcional, Lucia)"
+          ]
+        },
+        {
+          "id": "moses",
+          "no": 27,
+          "title": "Moses",
+          "who": "Lucia",
+          "saveNames": [
+            "Moses"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "Moses, receptador de carros",
+            "Chave micha e registro de carros",
+            "App Scooter Bros"
+          ]
+        },
+        {
+          "id": "daily-driver",
+          "no": 28,
+          "title": "Daily Driver",
+          "who": "Lucia",
+          "saveNames": [
+            "Daily Driver"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "Garagem grátis em Port Gellhorn",
+            "App Vice City Real Estate"
+          ]
+        },
+        {
+          "id": "slam-dunk",
+          "no": 29,
+          "title": "Slam Dunk",
+          "who": "Lucia",
+          "saveNames": [
+            "Slam Dunk"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "Trailer do Dunk como receptador",
+            "Duas dicas de roubo do Dunk"
+          ]
+        },
+        {
+          "id": "breakfast-run",
+          "no": 30,
+          "title": "Breakfast Run",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Breakfast Run"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "Um carro próprio para Jason e Lucia"
+          ]
+        },
+        {
+          "id": "coffee-break",
+          "no": 31,
+          "title": "Coffee Break",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Coffee Break"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "Trocar entre Jason e Lucia",
+            "Thrillbillies (Billy)",
+            "Roubo: Avery Pawn",
+            "Roubo: Kingpin Bowling",
+            "Veículo apreendido",
+            "Veteran Hunted (Bret, só Jason)"
+          ]
+        },
+        {
+          "id": "afternoon-delight",
+          "no": 32,
+          "title": "Afternoon Delight",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Afternoon Delight"
+          ],
+          "missablesChecked": true,
+          "choice": true
+        },
+        {
+          "id": "thrillbillies",
+          "no": 33,
+          "title": "Thrillbillies",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Thrillbillies"
+          ],
+          "missablesChecked": true,
+          "choice": true
+        },
+        {
+          "id": "twist-wrist-smash-grab",
+          "no": 34,
+          "title": "Twist Wrist, Smash, Grab",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Twist Wrist, Smash, Grab"
+          ],
+          "missablesChecked": true,
+          "choice": true
+        },
+        {
+          "id": "checking-out",
+          "no": 35,
+          "title": "Checking Out",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Checking Out"
+          ],
+          "missablesChecked": true,
+          "notes": [
+            {
+              "type": "noReturn",
+              "text": "Ponto sem volta: tenha US$ 15.000 guardados e salve antes. Fecha o capítulo e o motel deixa de ser sua casa."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cap-3",
+      "title": "Capítulo 3",
+      "missions": [
+        {
+          "id": "welcome-to-vice-city",
+          "no": 36,
+          "title": "Welcome to Vice City",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Welcome to Vice City"
+          ],
+          "missablesChecked": true,
+          "choice": true,
+          "unlocks": [
+            "Apartamento em Bayside, casa do Capítulo 3",
+            "Comprar e registrar carros na Pay 'n' Spray"
+          ]
+        },
+        {
+          "id": "dealers-choice",
+          "no": 37,
+          "title": "Dealer's Choice",
+          "who": "Jason",
+          "saveNames": [
+            "Dealer's Choice"
+          ],
+          "missablesChecked": true,
+          "choice": true,
+          "unlocks": [
+            "Corridas de rua do Yago (só Jason)",
+            "Get Your Wheels (opcional)"
+          ]
+        },
+        {
+          "id": "meet-the-heders",
+          "no": 38,
+          "title": "Meet the Heders",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Meet the Heders"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "dubious-provenance",
+          "no": 39,
+          "title": "Dubious Provenance",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Dubious Provenance"
+          ],
+          "missablesChecked": true,
+          "choice": true
+        },
+        {
+          "id": "mami-knows-best",
+          "no": 40,
+          "title": "Mami Knows Best",
+          "who": "Lucia",
+          "saveNames": [
+            "Mami Knows Best"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "south-leonida-real-estate",
+          "no": 41,
+          "title": "South Leonida Real Estate",
+          "who": "Lucia",
+          "saveNames": [
+            "South Leonida Real Estate"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "tyrone",
+          "no": 42,
+          "title": "Tyrone",
+          "who": "Jason",
+          "saveNames": [
+            "Tyrone"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "Linha Kitty Litter do Tyrone"
+          ]
+        },
+        {
+          "id": "here-kitty-kitty",
+          "no": 43,
+          "title": "Here, Kitty Kitty",
+          "who": "Jason",
+          "saveNames": [
+            "Here, Kitty Kitty"
+          ],
+          "missablesChecked": true,
+          "choice": true,
+          "unlocks": [
+            "Tyrone como receptador"
+          ]
+        },
+        {
+          "id": "car-service",
+          "no": 44,
+          "title": "Car Service",
+          "who": "Lucia",
+          "saveNames": [
+            "Car Service"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "Randy compra carros roubados"
+          ]
+        },
+        {
+          "id": "top-billing",
+          "no": 45,
+          "title": "Top Billing",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Top Billing"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "boobie-time",
+          "no": 46,
+          "title": "Boobie Time",
+          "who": "Jason",
+          "saveNames": [
+            "Boobie Time"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "Trabalhos de joias do Yasmani"
+          ]
+        },
+        {
+          "id": "first-impressions",
+          "no": 47,
+          "title": "First Impressions",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "First Impressions"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "caught-slipping",
+          "no": 48,
+          "title": "Caught Slipping",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Caught Slipping"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "crosstown-traffic",
+          "no": 49,
+          "title": "Crosstown Traffic",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Crosstown Traffic"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "credit-check",
+          "no": 50,
+          "title": "Credit Check",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Credit Check"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "Pequenos assaltos a banco e agiotas",
+            "Bloqueador de pacote de tinta para notas marcadas"
+          ]
+        },
+        {
+          "id": "steal-the-zorrusso-for-randy",
+          "no": 51,
+          "title": "Steal the Zorrusso for Randy",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Steal the Zorrusso for Randy"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "Clonador de chaves e lista de carros do Randy"
+          ]
+        },
+        {
+          "id": "sinfrontera-national-bank",
+          "no": 52,
+          "title": "Sinfrontera National Bank",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Sinfrontera National Bank"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "security-expert",
+          "no": 53,
+          "title": "Security Expert",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Security Expert"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "ride-or-die",
+          "no": 54,
+          "title": "Ride or Die",
+          "who": "Jason",
+          "saveNames": [
+            "Ride or Die"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "company-property",
+          "no": 55,
+          "title": "Company Property",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Company Property"
+          ],
+          "missablesChecked": true,
+          "notes": [
+            {
+              "type": "carry",
+              "text": "As caixas que você guardar viram explosivos numa missão futura; o assalto perfeito precisa de todas."
+            }
+          ]
+        },
+        {
+          "id": "the-missing-link",
+          "no": 56,
+          "title": "The Missing Link",
+          "who": "Lucia",
+          "saveNames": [
+            "The Missing Link"
+          ],
+          "missablesChecked": true,
+          "notes": [
+            {
+              "type": "carry",
+              "text": "O assalto perfeito do fim do capítulo precisa do interrogatório completo nesta missão."
+            }
+          ]
+        },
+        {
+          "id": "safe-word",
+          "no": 57,
+          "title": "Safe Word",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Safe Word"
+          ],
+          "missablesChecked": true,
+          "choice": true,
+          "notes": [
+            {
+              "type": "carry",
+              "text": "O arrombamento de cofre treinado aqui se repete no assalto do fim do capítulo."
+            }
+          ]
+        },
+        {
+          "id": "cooties",
+          "no": 58,
+          "title": "Cooties",
+          "who": "Lucia",
+          "saveNames": [
+            "Cooties"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "hidden-charges",
+          "no": 59,
+          "title": "Hidden Charges",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Hidden Charges"
+          ],
+          "missablesChecked": true,
+          "notes": [
+            {
+              "type": "carry",
+              "text": "Cada carga plantada dá mais tempo no assalto do fim do capítulo."
+            }
+          ]
+        },
+        {
+          "id": "bricked-up",
+          "no": 60,
+          "title": "Bricked Up",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Bricked Up"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "the-cartel-heist",
+          "no": 61,
+          "title": "The Cartel Heist",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "The Cartel Heist"
+          ],
+          "missablesChecked": true,
+          "notes": [
+            {
+              "type": "noReturn",
+              "text": "Última missão do Capítulo 3: salve e resolva o que quiser antes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cap-4",
+      "title": "Capítulo 4",
+      "missions": [
+        {
+          "id": "ocean-beach",
+          "no": 62,
+          "title": "Ocean Beach",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Ocean Beach"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "Quarto 701 no Y Hotel, nova base",
+            "Roupas novas no closet da suíte"
+          ]
+        },
+        {
+          "id": "another-life",
+          "no": 63,
+          "title": "Another Life",
+          "who": "Lucia",
+          "saveNames": [
+            "Another Life"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "Festa do Eddie Acosta"
+          ]
+        },
+        {
+          "id": "company-cars",
+          "no": 64,
+          "title": "Company Cars",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Company Cars"
+          ],
+          "missablesChecked": true,
+          "choice": true,
+          "unlocks": [
+            "Um carro novo para cada um",
+            "Táxi grátis do Y Hotel"
+          ]
+        },
+        {
+          "id": "lawyer-up",
+          "no": 65,
+          "title": "Lawyer Up",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Lawyer Up"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "party-hard",
+          "no": 66,
+          "title": "Party Hard",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Party Hard"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "Pagar a taxa do Abe: US$ 75.000 pelo BuckMe para a história seguir",
+            "Bad Driver! (opcional, Andrea; só sem o Assalto Perfeito), some quando Power Play começa"
+          ]
+        },
+        {
+          "id": "heavy-lifting",
+          "no": 67,
+          "title": "Heavy Lifting",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Heavy Lifting"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "It's A Date! (opcional, juntos)"
+          ]
+        },
+        {
+          "id": "photo-shoot",
+          "no": 68,
+          "title": "Photo/Shoot",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Photo/Shoot"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "Dre'Quan's Gift (opcional, alguns dias depois)"
+          ]
+        },
+        {
+          "id": "making-gainz",
+          "no": 69,
+          "title": "Making Gainz",
+          "who": "Lucia",
+          "saveNames": [
+            "Making Gainz"
+          ],
+          "missablesChecked": true,
+          "choice": true,
+          "notes": [
+            {
+              "type": "beforeStart",
+              "text": "Faça antes tudo o que quiser com Jason e Lucia juntos em público: depois desta missão eles não podem ser vistos juntos por um bom tempo."
+            }
+          ]
+        },
+        {
+          "id": "watch-it",
+          "no": 70,
+          "title": "Watch It",
+          "who": "Jason",
+          "saveNames": [
+            "Watch It"
+          ],
+          "missablesChecked": true,
+          "choice": true
+        },
+        {
+          "id": "cash-injections",
+          "no": 71,
+          "title": "Cash Injections",
+          "who": "Lucia",
+          "saveNames": [
+            "Cash Injections"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "amateur-hour",
+          "no": 72,
+          "title": "Amateur Hour",
+          "who": "Lucia",
+          "saveNames": [
+            "Amateur Hour"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "too-much-baggage",
+          "no": 73,
+          "title": "Too Much Baggage",
+          "who": "Jason",
+          "saveNames": [
+            "Too Much Baggage"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "dirty-work",
+          "no": 74,
+          "title": "Dirty Work",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Dirty Work"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "adventures-in-babysitting",
+          "no": 75,
+          "title": "Adventures in Babysitting",
+          "who": "Jason",
+          "saveNames": [
+            "Adventures in Babysitting"
+          ],
+          "missablesChecked": true,
+          "choice": true
+        },
+        {
+          "id": "fresh-evidence",
+          "no": 76,
+          "title": "Fresh Evidence",
+          "who": "Jason",
+          "saveNames": [
+            "Fresh Evidence"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "childs-play",
+          "no": 77,
+          "title": "Child's Play",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Child's Play"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "power-play",
+          "no": 78,
+          "title": "Power Play",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Power Play"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "close-surveillance",
+          "no": 79,
+          "title": "Close Surveillance",
+          "who": "Jason",
+          "saveNames": [
+            "Close Surveillance"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "delivery-method",
+          "no": 80,
+          "title": "Delivery Method",
+          "who": "Jason",
+          "saveNames": [
+            "Delivery Method"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "team-building",
+          "no": 81,
+          "title": "Team Building",
+          "who": "Lucia",
+          "saveNames": [
+            "Team Building"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "fully-catered",
+          "no": 82,
+          "title": "Fully Catered",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Fully Catered"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "headliners",
+          "no": 83,
+          "title": "Headliners",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Headliners"
+          ],
+          "missablesChecked": true,
+          "choice": true
+        },
+        {
+          "id": "vcia-takedown",
+          "no": 84,
+          "title": "VCIA Takedown",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "VCIA Takedown"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "sunset",
+          "no": 85,
+          "title": "Sunset",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Sunset"
+          ],
+          "missablesChecked": true,
+          "notes": [
+            {
+              "type": "noReturn",
+              "text": "Ponto sem volta: salve e termine seus planos no mundo aberto antes de abrir a mensagem. A história segue até quase o fim do Capítulo 5."
+            }
+          ]
+        },
+        {
+          "id": "starting-from-zero",
+          "no": 86,
+          "title": "Starting From Zero",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Starting From Zero"
+          ],
+          "missablesChecked": true
+        }
+      ]
+    },
+    {
+      "id": "cap-5",
+      "title": "Capítulo 5",
+      "missions": [
+        {
+          "id": "bird-in-the-hand",
+          "no": 87,
+          "title": "Bird in the Hand",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Bird in the Hand"
+          ],
+          "missablesChecked": true,
+          "unlocks": [
+            "Cobertura no Tequesta Retreat, casa até o fim do jogo"
+          ]
+        },
+        {
+          "id": "taking-liberties",
+          "no": 88,
+          "title": "Taking Liberties",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Taking Liberties"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "doggie-bag",
+          "no": 89,
+          "title": "Doggie Bag",
+          "who": "Lucia",
+          "saveNames": [
+            "Doggie Bag"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "vc-baby",
+          "no": 90,
+          "title": "VC Baby",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "VC Baby"
+          ],
+          "missablesChecked": true,
+          "choice": true
+        },
+        {
+          "id": "operation-savage-glory",
+          "no": 91,
+          "title": "Operation Savage Glory",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Operation Savage Glory"
+          ],
+          "missablesChecked": true
+        },
+        {
+          "id": "protective-custody",
+          "no": 92,
+          "title": "Protective Custody",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "Protective Custody"
+          ],
+          "missablesChecked": true,
+          "notes": [
+            {
+              "type": "beforeStart",
+              "text": "Pague US$ 150.000 ao escritório do Abe e salve num slot separado: as duas últimas missões são seguidas, e o final tem uma escolha."
+            }
+          ]
+        },
+        {
+          "id": "the-end-of-the-road",
+          "no": 93,
+          "title": "The End of the Road",
+          "who": "Jason e Lucia",
+          "saveNames": [
+            "The End of the Road"
+          ],
+          "missablesChecked": true,
+          "choice": true,
+          "unlocks": [
+            "Checklist de 100% no menu de pausa",
+            "Lista de cheats"
+          ]
         }
       ]
     }

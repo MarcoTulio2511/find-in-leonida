@@ -8,7 +8,10 @@ mostra o que fazer antes de avançar (itens que podem sumir), com nomes futuros 
 - **Mapa, colecionáveis e atividades reais** vêm do [Open GTA 6 Map](https://github.com/fbritoferreira/gta6)
   (CC BY 4.0): ~7.700 locais em 45 categorias, com textos em pt-BR, em
   [`public/data/leonida.json`](public/data/leonida.json). Os tiles e as fotos são carregados direto do site deles.
-- As **missões ainda são fictícias** (Missão A…) em [`src/data/missions.json`](src/data/missions.json).
+- **93 missões reais em 5 capítulos** em [`src/data/missions.json`](src/data/missions.json), com quem joga, escolhas,
+  desbloqueios e pontos sem volta; e **42 perdíveis** em [`src/data/missables.json`](src/data/missables.json), cada
+  um ligado à missão em que some e, quando existe, ao ponto no mapa. Fonte: [VI Field Guide](https://vifieldguide.com/walkthrough/)
+  ([perdíveis](https://vifieldguide.com/guides/missables/)), conferido em 19/12/2026 e resumido em pt-BR.
 - O banco guarda só o que você marcou: última missão, itens coletados e o histórico.
 
 ## Rodando
@@ -76,20 +79,34 @@ são da Rockstar Games / Take-Two.
 ```jsonc
 // src/data/missions.json
 { "chapters": [{ "id": "cap-1", "title": "Capítulo 1", "missions": [
-  { "id": "m-a", "title": "…", "detail": "…",
-    "saveNames": ["nome exato que aparece no save"],
-    "missablesChecked": true }   // false => "Não verificado"
+  { "id": "slug-da-missao", "no": 13, "title": "Nome em inglês", "who": "Jason",
+    "saveNames": ["Nome em inglês", "Nome em pt-BR como aparece no save"],
+    "missablesChecked": true,            // false => "Não verificado"
+    "choice": true,                      // missão com escolha
+    "unlocks": ["…"],                    // o que ela desbloqueia
+    "notes": [{ "type": "noReturn" | "beforeStart" | "carry", "text": "…" }] }
 ]}]}
 
-// src/data/missables.json — liga locais do mapa às missões
-{ "items": {
-  "<id do local>": { "disappearsAfter": "m-b" },   // some quando essa missão é concluída
-  "<id do local>": { "availableAfter": "m-c" }     // só aparece depois dessa missão
-}}
+// src/data/missables.json
+{ "entries": [
+  { "id": "…", "lostAt": "slug-da-missao",   // some ao jogar essa missão
+    "during": true,                          // só durante a própria missão
+    "temporary": true,                       // bloqueado por um tempo, não perdido
+    "category": "Revista", "title": "…", "detail": "…",
+    "altCopy": true,                         // existe outra cópia no mapa
+    "mapIds": ["magazine-040"] }             // pontos do Open GTA 6 Map
+]}
 ```
 
-O Open GTA 6 Map não diz o que é perdível nem em que missão algo libera, então por enquanto `missables.json` está
-vazio e toda missão mostra **Não verificado**.
+- **Missões:** o aviso "Antes de começar" mostra o que resolver antes e o que pegar durante a missão. O card
+  "Antes de fechar o Capítulo N" junta tudo que ainda some até o fim do capítulo atual.
+- **Mapa:** pontos ligados a um perdível ganham "Pode sumir com o avanço da história" e viram indisponíveis
+  depois da missão.
+- Um perdível fica resolvido ao marcar "Feito" ou ao encontrar no mapa todos os pontos ligados a ele.
+- **Nomes do save:** o jogo grava o nome em pt-BR. Só "Pacote do Donnie" está mapeado por enquanto; ao ver outro
+  nome no save, acrescente em `saveNames` da missão.
+- Segundo o guia, nada que conta para os 100% se perde: o que some são extras (cópias de revistas nas casas,
+  armas únicas, trabalhos opcionais, dinheiro).
 
 ## Testes
 

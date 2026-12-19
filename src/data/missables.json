@@ -1,4 +1,63 @@
 {
-  "note": "Liga itens do mapa às missões. disappearsAfter = some quando a missão é concluída; availableAfter = só aparece depois dela. Chave = id do item no Open GTA 6 Map.",
-  "items": {}
+  "source": {
+    "name": "VI Field Guide — Everything You Can Miss",
+    "url": "https://vifieldguide.com/guides/missables/",
+    "note": "Conferido em 19/12/2026 e resumido em pt-BR. Ligações com o mapa feitas pelos ids do Open GTA 6 Map. Segundo o guia, nada que conta para os 100% fica perdido: o que some são extras."
+  },
+  "fields": {
+    "lostAt": "missão em que o item deixa de existir: aparece no aviso 'Antes de começar' dela e conta como perdido depois que ela é concluída",
+    "during": "true = só dá pra pegar durante a própria missão",
+    "temporary": "true = fica bloqueado por um tempo, mas volta",
+    "mapIds": "pontos do Open GTA 6 Map ligados a este perdível",
+    "altCopy": "true = existe outra cópia em outro lugar do mapa"
+  },
+  "entries": [
+    { "id": "c1-ashes-of-glory", "lostAt": "recalibration", "category": "Revista", "title": "Ashes of Glory", "detail": "Na mesa ao lado da cama do Jason. A casa some depois do Capítulo 1.", "altCopy": true, "mapIds": ["magazine-040"] },
+    { "id": "c1-lethal-by-design", "lostAt": "recalibration", "category": "Revista", "title": "Lethal By Design", "detail": "Na mesa da sala da casa do Jason.", "altCopy": true, "mapIds": ["magazine-041"] },
+    { "id": "c1-orca", "lostAt": "recalibration", "category": "Revista", "title": "Orca: A Whole Different Animal", "detail": "Na sala da casa do Jason, perto da janela leste.", "altCopy": true, "mapIds": ["magazine-045"] },
+    { "id": "c1-off-the-hook", "lostAt": "recalibration", "category": "Revista", "title": "Off the Hook", "detail": "No depósito de ferramentas embaixo da casa do Jason.", "altCopy": true, "mapIds": ["magazine-027"] },
+    { "id": "c1-body-copy", "lostAt": "recalibration", "category": "Revista", "title": "Body Copy", "detail": "No deck dos fundos da casa, perto dos pesos.", "altCopy": true, "mapIds": ["magazine-026"] },
+    { "id": "c1-meditation-home", "lostAt": "recalibration", "category": "Atividade", "title": "Meditação na casa do Jason", "detail": "Só no Capítulo 1: depois de uma conversa de manhã na cozinha, siga a Lucia até a varanda. Se perder, outra meditação é oferecida depois.", "altCopy": true, "mapIds": ["meditation-002"] },
+    { "id": "c1-shirley-rum", "lostAt": "tourist-trap", "category": "Trabalho opcional", "title": "Rum da Shirley", "detail": "Só existe no Capítulo 1. Compre a garrafa na loja de bebidas de Key Lento. Aumenta o Foco máximo do Jason de vez.", "mapIds": ["random-event-075"] },
+    { "id": "c1-shirley-scooter", "lostAt": "recalibration", "category": "Trabalho opcional", "title": "Roubar a scooter", "detail": "Só no Capítulo 1. A Shirley entra em contato de novo um tempo depois do rum.", "mapIds": ["random-event-075"] },
+    { "id": "c1-lucia-sunglasses", "lostAt": "day-release", "during": true, "category": "Limitado", "title": "Óculos de sol da Lucia", "detail": "No deck do meio do iate, antes de descer até o Mattia: fale com o casal na grade no alto da escada." },
+    { "id": "c1-clock-out", "lostAt": "recalibration", "category": "Trabalho opcional", "title": "Clock Out", "detail": "A Lucia liga depois de Day Release, de dia. Aceite e chegue de carro ao centro comunitário de Key Lento antes das 16h. A ligação nem sempre vem; o guia não diz o prazo exato, então trate como só do Capítulo 1." },
+    { "id": "c1-ring-the-bell", "lostAt": "swamped", "during": true, "category": "Limitado", "title": "Ring the Bell!", "detail": "No caminho para a marina, o Cal manda mensagem: vá ao bar Rusty Anchor antes de encontrar o Brian, beba com ele e leve-o pra casa. Libera camiseta e boné do bar." },
+    { "id": "c1-donnie-drop", "lostAt": "swamped", "category": "Receptador", "title": "Vender no ponto do Donnie", "detail": "Venda seus narcóticos atrás do trailer do Donnie em Key Lento: paga mais que o depósito do Brian e para de comprar depois desta missão." },
+    { "id": "c1-donnie-lost-drugs", "lostAt": "tourist-trap", "category": "Limitado", "title": "Drogas perdidas do Donnie", "detail": "Opcional, Jason, depois de Swamped: mergulhe até o barco afundado perto de Corsair Key e leve a bolsa ao depósito do Brian (US$ 1.200)." },
+    { "id": "c1-donnie-hl38", "lostAt": "don-gone", "during": true, "category": "Arma", "title": "H&L .38 do Donnie", "detail": "Revólver único no porta-malas do carro do Donnie. Pegue antes de se livrar do carro.", "mapIds": ["unique-weapon-039"] },
+    { "id": "c1-donnie-aviators", "lostAt": "don-gone", "during": true, "category": "Limitado", "title": "Óculos aviador do Donnie", "detail": "Na prateleira ao lado da porta do quarto, no trailer. Use até chegar num guarda-roupa para salvar.", "mapIds": ["clothing-pickups-9077"] },
+    { "id": "c1-deposit-cash", "lostAt": "recalibration", "category": "Dinheiro", "title": "Depositar o dinheiro", "detail": "Só até US$ 5.000 na Poupança da Família passam do Capítulo 1. Dinheiro no bolso, conta BuckMe e o dinheiro embaixo do piso se perdem. Gaste o resto em armas, que ficam com você." },
+    { "id": "c1-andy-jacket", "lostAt": "home-sweet-home", "during": true, "category": "Limitado", "title": "Jaqueta da Andy", "detail": "Na fuga, ligue para a Andy e chegue ao carro dela sem ser vista. Salve antes de Tourist Trap, porque esta missão começa logo depois." },
+
+    { "id": "c2-help-me-help-you", "lostAt": "checking-out", "category": "Revista", "title": "Help Me Help You Help Me", "detail": "Na mesa da recepção do Starlet Motel. O motel some depois do Capítulo 2.", "altCopy": true, "mapIds": [] },
+    { "id": "c2-wizard-wang", "lostAt": "checking-out", "category": "Revista", "title": "Livro do Wizard Wang", "detail": "Numa mesa da lanchonete do Starlet Motel.", "altCopy": true },
+    { "id": "c2-card-vicki", "lostAt": "checking-out", "category": "Cartão", "title": "Cartão da Vicki", "detail": "No banheiro do escritório do motel, no chão perto do vaso.", "mapIds": ["card-delights-002"] },
+    { "id": "c2-card-maravilla", "lostAt": "checking-out", "category": "Cartão", "title": "Cartão do Victor Maravilla", "detail": "Na geladeira da cozinha do motel.", "altCopy": true, "mapIds": ["card-los-santos-corkers-033"] },
+    { "id": "c2-card-powers", "lostAt": "checking-out", "category": "Cartão", "title": "Cartão do Bryson Powers", "detail": "Em cima de uma máquina de lavar na lavanderia do motel.", "altCopy": true, "mapIds": ["card-vice-city-narcos-029"] },
+    { "id": "c2-vicki-dance", "lostAt": "girls-trip", "during": true, "category": "Atividade", "title": "Apresentação da Vicki", "detail": "Vá ao Delights Cabaret logo depois desta missão, antes de começar outra missão da história, e espere o show dela." },
+    { "id": "c2-alvan-glasses", "lostAt": "checking-out", "category": "Limitado", "title": "Óculos do Alvan", "detail": "Do caso Missing Person: vá ao encontro como Jason com a Lucia junto e reviste o corpo como Jason no fim." },
+    { "id": "c2-necklace", "lostAt": "checking-out", "category": "Item", "title": "Colar da Lucia", "detail": "Se o Jason comprou o colar no Capítulo 1, a Lucia deixa com a Linda como garantia do quarto. Pague o que deve na recepção antes do fim do capítulo." },
+    { "id": "c2-motel-home", "lostAt": "checking-out", "category": "Casa", "title": "Starlet Motel", "detail": "Termine o que quiser fazer a partir do motel: ele deixa de ser sua casa." },
+
+    { "id": "c3-passion-bc", "lostAt": "the-cartel-heist", "category": "Revista", "title": "Passion B.C.", "detail": "Ao lado da banheira no apartamento de Bayside. O apartamento some depois do Capítulo 3.", "altCopy": true, "mapIds": ["magazine-056"] },
+    { "id": "c3-two-pricks", "lostAt": "the-cartel-heist", "category": "Revista", "title": "Two Pricks in the Bush", "detail": "Na mesa em frente à TV no apartamento de Bayside.", "altCopy": true, "mapIds": ["magazine-057"] },
+    { "id": "c3-vanessa-growler", "lostAt": "the-cartel-heist", "category": "Veículo", "title": "Growler da Vanessa e garagem grátis", "detail": "O notebook do apartamento de Bayside tem as pistas da senha no próprio apartamento; uma mensagem nele dá o código de uma garagem em La Perle com o carro rosa dentro.", "mapIds": ["standout-vehicle-112"] },
+    { "id": "c3-race-yago", "lostAt": "meet-the-heders", "category": "Trabalho opcional", "title": "Corrida contra o Yago", "detail": "Tempo limitado: pode aparecer logo depois de uma corrida de rua. Faça assim que a ampulheta aparecer." },
+    { "id": "c3-halifax", "lostAt": "dubious-provenance", "during": true, "category": "Escolha", "title": "Dizer sim ao Halifax", "detail": "Recusar na Parte 1 deixa uma ligação opcional aberta só até o fim do Capítulo 3; sem ela, as Partes 2 e 3 (dinheiro e um carro) não acontecem. Não trava a história nem os 100%." },
+    { "id": "c3-1010-post", "lostAt": "sinfrontera-national-bank", "category": "Atividade", "title": "Post do 1010 e murais", "detail": "No começo do capítulo aparece um post do artista 1010 no celular. Abra para iniciar os murais e fotografe os cinco antes desta missão.", "mapIds": ["mural-001", "mural-002", "mural-003", "mural-004", "mural-005"] },
+    { "id": "c3-perfect-heist", "lostAt": "the-cartel-heist", "during": true, "category": "Dinheiro", "title": "Assalto perfeito", "detail": "Paga US$ 150.000 e termina sem tiroteio se as missões de preparação forem bem feitas e você pegar as dez pilhas grandes antes do alarme. Senão, US$ 100–120 mil." },
+    { "id": "c3-monty-pistol", "lostAt": "the-missing-link", "during": true, "category": "Arma", "title": "Pistola dourada do Monty", "detail": "No chão da sala de fotos. Pegue antes de sair do galpão com a Andrea.", "mapIds": ["unique-weapon-091"] },
+    { "id": "c3-monty-interrogation", "lostAt": "the-missing-link", "during": true, "category": "Escolha", "title": "Interrogatório completo do Monty", "detail": "Não deixe ele apagar antes do jogo mostrar 'Fully Interrogated'. O assalto perfeito depende disso." },
+    { "id": "c3-gil-kalinga", "lostAt": "safe-word", "during": true, "category": "Arma", "title": "Kalinga .50 do Gil e US$ 1.500", "detail": "Dentro do cofre de treino: termine as três etapas antes de sair.", "mapIds": ["unique-weapon-096"] },
+    { "id": "c3-boobie-bricks", "lostAt": "bricked-up", "during": true, "category": "Dinheiro", "title": "Tijolos do Boobie", "detail": "A bolsa vermelha perto do fim da mesa na primeira sala: US$ 3.500 e o bônus Profissional." },
+
+    { "id": "c4-free-call", "lostAt": "sunset", "category": "Trabalho opcional", "title": "This Is a Free Call From…", "detail": "Opcional, só Lucia e com tempo limitado. Aceite na hora." },
+    { "id": "c4-bad-driver", "lostAt": "power-play", "category": "Trabalho opcional", "title": "Bad Driver!", "detail": "Só se você não fez o assalto perfeito. A Andrea liga depois de Party Hard; o alvo está num bar em Millport." },
+    { "id": "c4-dragon-furia", "lostAt": "sunset", "category": "Veículo", "title": "Dragon Gate Furia", "detail": "Só no Capítulo 4 (não conta para os 100%). Durma no Y Hotel e saia pelo saguão de manhã: um dia um motorista para na frente com ele. Escaneie antes do fim do capítulo.", "mapIds": ["standout-vehicle-215"] },
+    { "id": "c4-dwnply-k17", "lostAt": "headliners", "during": true, "category": "Arma", "title": "K17 do DWNPLY", "detail": "No fim, escolha ficar no clube e volte à sala onde a Lucia lidou com ele.", "mapIds": ["unique-weapon-092"] },
+    { "id": "c4-francisco-lmg", "lostAt": "vcia-takedown", "during": true, "category": "Arma", "title": "LMG-6 do Francisco", "detail": "No chão durante a luta final. Pegue com o Jason antes de entrar na van.", "mapIds": ["unique-weapon-093"] },
+
+    { "id": "tmp-together", "lostAt": "making-gainz", "temporary": true, "category": "Temporário", "title": "Jason e Lucia juntos em público", "detail": "Do fim desta missão até VCIA Takedown eles não podem ser vistos juntos (só no quarto do Y Hotel). Faça antes o que quiser com os dois." }
+  ]
 }
