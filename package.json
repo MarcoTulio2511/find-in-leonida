@@ -11,7 +11,6 @@
     "import:map": "node scripts/import-open-gta6.mjs"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.120.1",
     "leaflet": "^1.9.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

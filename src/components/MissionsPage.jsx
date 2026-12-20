@@ -88,6 +88,7 @@ export default function MissionsPage() {
     <>
       <p className="mission-meta">
         <span className="chip">{selected.who}</span>
+        {selected.optional && <span className="chip">Opcional</span>}
         {selected.choice && <span className="chip chip--cat">Tem escolha</span>}
       </p>
       {selected.unlocks?.length > 0 && (
@@ -202,7 +203,7 @@ export default function MissionsPage() {
             <a href={catalog.missionsSource?.url} target="_blank" rel="noreferrer">
               {catalog.missionsSource?.name}
             </a>
-            , resumidos em pt-BR.
+            , resumidos em pt-BR e comparados com outros guias.
           </p>
         </article>
       </div>

@@ -1,4 +1,3 @@
-import { isLocalMode, supabase } from '../lib/store.js'
 import { useProgress } from '../lib/ProgressContext.jsx'
 import { useSaveWatcher } from '../lib/SaveWatcherContext.jsx'
 import Logo from './Logo.jsx'
@@ -9,7 +8,7 @@ const NAV = [
   ['progresso', 'Progresso'],
 ]
 
-export default function Header({ page, email }) {
+export default function Header({ page }) {
   const { spoilerFree, setSpoilerFree } = useProgress()
   const watcher = useSaveWatcher()
   return (
@@ -36,11 +35,6 @@ export default function Header({ page, email }) {
         >
           {spoilerFree ? 'Sem spoilers' : 'Spoilers visíveis'}
         </button>
-        {!isLocalMode && (
-          <button className="link" onClick={() => supabase.auth.signOut()} title={email}>
-            Sair
-          </button>
-        )}
       </div>
     </header>
   )

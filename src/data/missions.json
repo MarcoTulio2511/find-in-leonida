@@ -244,8 +244,8 @@
           "missablesChecked": true,
           "notes": [
             {
-              "type": "noReturn",
-              "text": "Ponto sem volta: salve num slot separado e deposite seu dinheiro antes. Depois dela a história segue sem mundo aberto até o fim do capítulo."
+              "type": "beforeStart",
+              "text": "Os guias divergem se o ponto sem volta é aqui ou na missão 20. Por garantia, salve num slot separado, deposite seu dinheiro e resolva agora o que falta do capítulo."
             }
           ]
         },
@@ -257,7 +257,13 @@
           "saveNames": [
             "Tourist Trap"
           ],
-          "missablesChecked": true
+          "missablesChecked": true,
+          "notes": [
+            {
+              "type": "noReturn",
+              "text": "Ponto sem volta: salve num slot separado antes. Depois dela a história segue sem mundo aberto até o fim do capítulo."
+            }
+          ]
         },
         {
           "id": "home-sweet-home",
@@ -422,7 +428,8 @@
             "Thrillbillies"
           ],
           "missablesChecked": true,
-          "choice": true
+          "choice": true,
+          "optional": true
         },
         {
           "id": "twist-wrist-smash-grab",
@@ -433,7 +440,8 @@
             "Twist Wrist, Smash, Grab"
           ],
           "missablesChecked": true,
-          "choice": true
+          "choice": true,
+          "optional": true
         },
         {
           "id": "checking-out",
@@ -731,7 +739,7 @@
           "id": "cooties",
           "no": 58,
           "title": "Cooties",
-          "who": "Lucia",
+          "who": "Jason e Lucia",
           "saveNames": [
             "Cooties"
           ],
@@ -895,8 +903,18 @@
           ]
         },
         {
-          "id": "watch-it",
+          "id": "blood-sweat-and-gear",
           "no": 70,
+          "title": "Blood Sweat and Gear",
+          "who": "Lucia",
+          "saveNames": [
+            "Blood Sweat and Gear"
+          ],
+          "missablesChecked": false
+        },
+        {
+          "id": "watch-it",
+          "no": 71,
           "title": "Watch It",
           "who": "Jason",
           "saveNames": [
@@ -907,7 +925,7 @@
         },
         {
           "id": "cash-injections",
-          "no": 71,
+          "no": 72,
           "title": "Cash Injections",
           "who": "Lucia",
           "saveNames": [
@@ -917,7 +935,7 @@
         },
         {
           "id": "amateur-hour",
-          "no": 72,
+          "no": 73,
           "title": "Amateur Hour",
           "who": "Lucia",
           "saveNames": [
@@ -927,7 +945,7 @@
         },
         {
           "id": "too-much-baggage",
-          "no": 73,
+          "no": 74,
           "title": "Too Much Baggage",
           "who": "Jason",
           "saveNames": [
@@ -937,7 +955,7 @@
         },
         {
           "id": "dirty-work",
-          "no": 74,
+          "no": 75,
           "title": "Dirty Work",
           "who": "Jason e Lucia",
           "saveNames": [
@@ -947,7 +965,7 @@
         },
         {
           "id": "adventures-in-babysitting",
-          "no": 75,
+          "no": 76,
           "title": "Adventures in Babysitting",
           "who": "Jason",
           "saveNames": [
@@ -958,7 +976,7 @@
         },
         {
           "id": "fresh-evidence",
-          "no": 76,
+          "no": 77,
           "title": "Fresh Evidence",
           "who": "Jason",
           "saveNames": [
@@ -968,7 +986,7 @@
         },
         {
           "id": "childs-play",
-          "no": 77,
+          "no": 78,
           "title": "Child's Play",
           "who": "Jason e Lucia",
           "saveNames": [
@@ -978,7 +996,7 @@
         },
         {
           "id": "power-play",
-          "no": 78,
+          "no": 79,
           "title": "Power Play",
           "who": "Jason e Lucia",
           "saveNames": [
@@ -988,7 +1006,7 @@
         },
         {
           "id": "close-surveillance",
-          "no": 79,
+          "no": 80,
           "title": "Close Surveillance",
           "who": "Jason",
           "saveNames": [
@@ -998,7 +1016,7 @@
         },
         {
           "id": "delivery-method",
-          "no": 80,
+          "no": 81,
           "title": "Delivery Method",
           "who": "Jason",
           "saveNames": [
@@ -1008,7 +1026,7 @@
         },
         {
           "id": "team-building",
-          "no": 81,
+          "no": 82,
           "title": "Team Building",
           "who": "Lucia",
           "saveNames": [
@@ -1018,7 +1036,7 @@
         },
         {
           "id": "fully-catered",
-          "no": 82,
+          "no": 83,
           "title": "Fully Catered",
           "who": "Jason e Lucia",
           "saveNames": [
@@ -1028,7 +1046,7 @@
         },
         {
           "id": "headliners",
-          "no": 83,
+          "no": 84,
           "title": "Headliners",
           "who": "Jason e Lucia",
           "saveNames": [
@@ -1039,7 +1057,7 @@
         },
         {
           "id": "vcia-takedown",
-          "no": 84,
+          "no": 85,
           "title": "VCIA Takedown",
           "who": "Jason e Lucia",
           "saveNames": [
@@ -1049,7 +1067,7 @@
         },
         {
           "id": "sunset",
-          "no": 85,
+          "no": 86,
           "title": "Sunset",
           "who": "Jason e Lucia",
           "saveNames": [
@@ -1065,7 +1083,7 @@
         },
         {
           "id": "starting-from-zero",
-          "no": 86,
+          "no": 87,
           "title": "Starting From Zero",
           "who": "Jason e Lucia",
           "saveNames": [
@@ -1081,7 +1099,7 @@
       "missions": [
         {
           "id": "bird-in-the-hand",
-          "no": 87,
+          "no": 88,
           "title": "Bird in the Hand",
           "who": "Jason e Lucia",
           "saveNames": [
@@ -1094,7 +1112,7 @@
         },
         {
           "id": "taking-liberties",
-          "no": 88,
+          "no": 89,
           "title": "Taking Liberties",
           "who": "Jason e Lucia",
           "saveNames": [
@@ -1104,7 +1122,7 @@
         },
         {
           "id": "doggie-bag",
-          "no": 89,
+          "no": 90,
           "title": "Doggie Bag",
           "who": "Lucia",
           "saveNames": [
@@ -1114,7 +1132,7 @@
         },
         {
           "id": "vc-baby",
-          "no": 90,
+          "no": 91,
           "title": "VC Baby",
           "who": "Jason e Lucia",
           "saveNames": [
@@ -1125,7 +1143,7 @@
         },
         {
           "id": "operation-savage-glory",
-          "no": 91,
+          "no": 92,
           "title": "Operation Savage Glory",
           "who": "Jason e Lucia",
           "saveNames": [
@@ -1135,7 +1153,7 @@
         },
         {
           "id": "protective-custody",
-          "no": 92,
+          "no": 93,
           "title": "Protective Custody",
           "who": "Jason e Lucia",
           "saveNames": [
@@ -1151,7 +1169,7 @@
         },
         {
           "id": "the-end-of-the-road",
-          "no": 93,
+          "no": 94,
           "title": "The End of the Road",
           "who": "Jason e Lucia",
           "saveNames": [

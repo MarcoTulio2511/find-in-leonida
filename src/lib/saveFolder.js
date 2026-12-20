@@ -1,5 +1,5 @@
 // Leitura da pasta de saves pelo navegador (File System Access API — Chrome/Edge no PC).
-// Nada sai do computador: o arquivo é lido localmente; só a missão identificada vai pro Supabase.
+// Nada sai do computador: o arquivo é lido localmente.
 import { findMissionInText } from './progress.js'
 
 export const isSupported = typeof window !== 'undefined' && 'showDirectoryPicker' in window

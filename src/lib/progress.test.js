@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import missionsData from '../data/missions.json'
 import missablesData from '../data/missables.json'
+import mapCheck from '../data/map-check.json'
 import {
   buildCatalog,
   chapterPending,
@@ -124,13 +125,14 @@ describe('perdíveis', () => {
 
 describe('dados reais', () => {
   const realMap = JSON.parse(readFileSync(new URL('../../public/data/leonida.json', import.meta.url), 'utf8'))
-  const real = buildCatalog(missionsData, realMap, missablesData)
+  const real = buildCatalog(missionsData, realMap, missablesData, mapCheck)
   const realMissions = flattenMissions(real)
 
-  it('tem 93 missões em 5 capítulos, sem ids repetidos', () => {
-    expect(realMissions).toHaveLength(93)
+  it('tem 94 missões em 5 capítulos, sem ids repetidos', () => {
+    expect(realMissions).toHaveLength(94)
     expect(real.chapters).toHaveLength(5)
-    expect(new Set(realMissions.map((m) => m.id)).size).toBe(93)
+    expect(new Set(realMissions.map((m) => m.id)).size).toBe(94)
+    expect(realMissions.map((m) => m.no)).toEqual(realMissions.map((_, i) => i + 1))
   })
 
   it('todo perdível aponta para uma missão e pontos do mapa que existem', () => {
@@ -139,6 +141,23 @@ describe('dados reais', () => {
       for (const id of e.mapIds ?? []) expect(real.itemById.has(id), `${e.id} -> ${id}`).toBe(true)
     }
     expect(new Set(real.missables.map((e) => e.id)).size).toBe(real.missables.length)
+  })
+
+  it('todo perdível foi comparado; o que diverge explica o motivo', () => {
+    for (const e of real.missables) {
+      expect(['ok', 'disputed'], e.id).toContain(e.check?.status)
+      if (e.check.status === 'disputed') expect(e.check.note, e.id).toBeTruthy()
+    }
+  })
+
+  it('marca como confirmado só o ponto que o segundo mapa também tem', () => {
+    for (const id of mapCheck.unmatched) expect(real.itemById.get(id)?.confirmed, id).toBe(false)
+    expect(real.itemById.get('mural-001').confirmed).toBe(true)
+    expect(real.items.find((i) => i.kind === 'event').confirmed).toBe(false)
+  })
+
+  it('murais continuam no mapa depois que o post expira', () => {
+    expect(itemState(realMissions, real.itemById.get('mural-001'), 'the-end-of-the-road', new Set())).toBe('available')
   })
 
   it('o nome do save "Pacote do Donnie" é reconhecido', () => {

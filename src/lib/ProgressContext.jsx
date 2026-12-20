@@ -1,13 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import missionsData from '../data/missions.json'
 import missables from '../data/missables.json'
+import mapCheck from '../data/map-check.json'
 import { createStore } from './store.js'
 import { buildCatalog, flattenMissions, missionIndex } from './progress.js'
 
 const ProgressContext = createContext(null)
 const missions = flattenMissions(missionsData)
 
-// Dados do mapa (Open GTA 6 Map, ~1,7 MB) ficam em public/ e só são baixados depois do login.
+// Dados do mapa (Open GTA 6 Map, ~1,7 MB) ficam em public/ e são baixados à parte.
 let catalogPromise
 function loadCatalog() {
   catalogPromise ??= fetch('./data/leonida.json')
@@ -15,7 +16,7 @@ function loadCatalog() {
       if (!r.ok) throw new Error(`Não consegui carregar os dados do mapa (HTTP ${r.status}).`)
       return r.json()
     })
-    .then((mapData) => buildCatalog(missionsData, mapData, missables))
+    .then((mapData) => buildCatalog(missionsData, mapData, missables, mapCheck))
     .catch((e) => {
       catalogPromise = null
       throw e
@@ -39,8 +40,8 @@ function useLocalState(key, initial) {
   return [value, setValue]
 }
 
-export function ProgressProvider({ userId, children }) {
-  const store = useMemo(() => createStore(userId), [userId])
+export function ProgressProvider({ children }) {
+  const store = useMemo(() => createStore(), [])
   const [state, setState] = useState(null)
   const [catalog, setCatalog] = useState(null)
   const [error, setError] = useState(null)
@@ -61,7 +62,7 @@ export function ProgressProvider({ userId, children }) {
     }
   }, [store])
 
-  // Carrega ao entrar e de novo quando a aba volta ao foco (sincroniza PC <-> celular).
+  // Carrega ao entrar e de novo quando a aba volta ao foco (pode ter mudado em outra aba).
   useEffect(() => {
     reload()
     const onVisible = () => document.visibilityState === 'visible' && reload()

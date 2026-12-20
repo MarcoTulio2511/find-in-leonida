@@ -4,37 +4,37 @@ Acompanhamento pessoal de progresso do GTA 6, **sem spoilers**: você marca a ú
 mostra o que fazer antes de avançar (itens que podem sumir), com nomes futuros escondidos atrás de um botão
 **Revelar**.
 
-- **React + Vite + Leaflet + Supabase**
+- **React + Vite + Leaflet**
 - **Mapa, colecionáveis e atividades reais** vêm do [Open GTA 6 Map](https://github.com/fbritoferreira/gta6)
   (CC BY 4.0): ~7.700 locais em 45 categorias, com textos em pt-BR, em
   [`public/data/leonida.json`](public/data/leonida.json). Os tiles e as fotos são carregados direto do site deles.
-- **93 missões reais em 5 capítulos** em [`src/data/missions.json`](src/data/missions.json), com quem joga, escolhas,
-  desbloqueios e pontos sem volta; e **42 perdíveis** em [`src/data/missables.json`](src/data/missables.json), cada
+- **94 missões reais em 5 capítulos** em [`src/data/missions.json`](src/data/missions.json), com quem joga, escolhas,
+  desbloqueios e pontos sem volta; e **43 perdíveis** (mais 1 bloqueio temporário) em [`src/data/missables.json`](src/data/missables.json), cada
   um ligado à missão em que some e, quando existe, ao ponto no mapa. Fonte: [VI Field Guide](https://vifieldguide.com/walkthrough/)
   ([perdíveis](https://vifieldguide.com/guides/missables/)), conferido em 19/12/2026 e resumido em pt-BR.
-- O banco guarda só o que você marcou: última missão, itens coletados e o histórico.
+- Sem conta e sem servidor: o que você marca fica no `localStorage` do navegador, e não sincroniza entre aparelhos.
 
 ## Rodando
 
 ```bash
 npm install
-cp .env.example .env.local   # e preencha VITE_SUPABASE_ANON_KEY
 npm run dev
 ```
 
-Sem `.env.local` o app abre em **modo local** (progresso só no `localStorage`), útil pra testar.
+## Login e sincronização (desligados)
 
-## Configurando o Supabase (uma vez)
+A versão com login por link mágico e progresso no Supabase está no commit `f009675`. O esquema do banco continua em
+[`supabase/migrations/0001_progresso.sql`](supabase/migrations/0001_progresso.sql) para quando o login voltar.
 
-1. **SQL Editor** → rode [`supabase/migrations/0001_progresso.sql`](supabase/migrations/0001_progresso.sql).
-   Cria `story_progress`, `collected_items` e `activity_log`, todas com RLS: cada usuário só lê/escreve as
-   próprias linhas.
-2. **Authentication → Users → Add user**: crie o seu usuário com o seu e-mail.
-3. **Authentication → Sign In / Providers**: desligue *Allow new users to sign up*. O login usa
-   `shouldCreateUser: false`, então só quem já existe recebe link.
-4. **Authentication → URL Configuration**: coloque a URL do site (e `http://localhost:5173` pra dev) em
-   *Site URL* / *Redirect URLs*, senão o link mágico não volta pro app.
-5. **Project Settings → API**: copie a *anon public key* para `VITE_SUPABASE_ANON_KEY`.
+## Checagem dos dados (20/12/2026)
+
+- **Perdíveis:** os 43 registros originais foram comparados com outros guias. 23 conferiram, 9 tinham prazo errado ou
+  incompleto e foram corrigidos, e 11 têm divergência entre os guias. O que diverge aparece como **Não verificado**,
+  com a explicação (`check` em `missables.json`).
+- **Missões:** faltava 1 missão do Capítulo 4, agora incluída.
+- **Mapa:** 1.573 pontos, de 19 categorias, foram comparados com o GTA6GPS: 1.312 (83%) têm par a até ~32 m. Os outros
+  261 e as categorias sem comparação aparecem como **Não verificado** (`src/data/map-check.json`).
+- Nada foi conferido dentro do jogo, e os guias podem copiar uns dos outros.
 
 ## Como funciona
 
@@ -51,7 +51,7 @@ O botão **Sem spoilers** no topo liga/desliga tudo de uma vez. O que você reve
 Em **Progresso → Conectar pasta dos saves**, você escolhe a pasta. Enquanto a aba estiver aberta, o site lê
 os 5 arquivos mais recentes a cada 10 s e procura o nome de uma missão do catálogo (`saveNames`) no **nome do
 arquivo** ou no **conteúdo** (UTF‑8 e UTF‑16). Se achar uma missão diferente e o save for mais novo que o último
-registro, atualiza a última missão concluída (marcado como "via save") e isso sincroniza com o celular.
+registro, atualiza a última missão concluída (marcado como "via save").
 
 O arquivo nunca sai do PC. Se o jogo gravar o nome comprimido/criptografado, o painel avisa
 "Nome de missão não encontrado no arquivo" e o caminho é marcar manual (ou, depois, importar por print).

@@ -5,15 +5,17 @@
  * Itens normalizados: { id, kind, group, title, type, detail, area, x, y, screenshot, edition,
  *                      disappearsAfter?, availableAfter? }
  */
-export function buildCatalog(missionsData, mapData, missablesData = { entries: [] }) {
+export function buildCatalog(missionsData, mapData, missablesData = { entries: [] }, mapCheck = { kinds: [], unmatched: [] }) {
   const kinds = mapData.kinds
   const missables = missablesData.entries ?? []
   // Pontos do mapa ligados a um perdível somem quando a missão do perdível é concluída.
   const linked = {}
   for (const e of missables) {
-    if (e.temporary) continue
+    if (e.temporary || e.keepOnMap) continue
     for (const id of e.mapIds ?? []) linked[id] ??= { disappearsAfter: e.lostAt, missableId: e.id }
   }
+  const comparedKinds = new Set(mapCheck.kinds)
+  const unmatched = new Set(mapCheck.unmatched)
   const kindByKey = Object.fromEntries(kinds.map((k) => [k.key, k]))
   const items = mapData.items.map((it) => ({
     id: it.id,
@@ -27,6 +29,8 @@ export function buildCatalog(missionsData, mapData, missablesData = { entries: [
     y: it.y,
     screenshot: it.s,
     edition: it.e,
+    // true = um segundo mapa tem o mesmo ponto; false = só uma fonte
+    confirmed: comparedKinds.has(it.k) && !unmatched.has(it.id),
     ...linked[it.id],
   }))
   return {

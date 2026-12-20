@@ -16,8 +16,8 @@ export default function SaveFolderPanel() {
 
       {w.status === 'unsupported' && (
         <p className="muted">
-          Este navegador não deixa sites lerem pastas. Use o Chrome ou o Edge no PC; no celular o progresso chega
-          sincronizado pela sua conta.
+          Este navegador não deixa sites lerem pastas. Use o Chrome ou o Edge no PC, ou marque as missões à
+          mão.
         </p>
       )}
 

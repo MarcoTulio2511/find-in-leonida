@@ -19,8 +19,10 @@ export function MissableRow({ entry, showMission }) {
             tem outra cópia
           </span>
         )}
+        {entry.check?.status === 'disputed' && <span className="badge badge--unverified">Não verificado</span>}
       </div>
       <p className="small muted">{entry.detail}</p>
+      {entry.check?.note && <p className="small warn-text">{entry.check.note}</p>}
       {showMission && entry.mission && (
         <p className="small">
           Some em: <strong>#{entry.mission.no ?? entry.mission.index + 1}</strong>{' '}

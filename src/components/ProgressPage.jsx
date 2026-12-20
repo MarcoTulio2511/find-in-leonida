@@ -118,6 +118,9 @@ export default function ProgressPage() {
   return (
     <>
       <h1>Meu progresso</h1>
+      <p className="muted small">
+        Fica salvo só neste navegador: limpar os dados do site apaga tudo, e ele não aparece em outro aparelho.
+      </p>
       <div className="progress-grid">
         <div>
           <section className="card stats">

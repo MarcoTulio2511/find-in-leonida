@@ -100,6 +100,13 @@ function ItemPopup({ item, kind, onClose }) {
           )}
         </Hidden>
       )}
+      {!item.confirmed && (
+        <p>
+          <span className="badge badge--unverified" title="Só uma fonte tem este ponto; nenhum segundo mapa confirmou">
+            Não verificado
+          </span>
+        </p>
+      )}
       {item.edition && <p className="small warn-text">Só em edição especial ({item.edition})</p>}
       {item.disappearsAfter && !collected && !lost && <p className="small warn-text">Pode sumir com o avanço da história</p>}
       {lost ? (
