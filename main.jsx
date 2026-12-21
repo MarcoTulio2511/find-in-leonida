@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { createClient } from "@supabase/supabase-js";
-import { TreePalm, ArrowRight, Mail, ShieldCheck } from "lucide-react";
+import { TreePalm, ArrowRight, Mail, Lock, ShieldCheck } from "lucide-react";
 import "@fontsource-variable/outfit";
 import "./style.css";
 import Diary from "./Diary";
@@ -12,7 +12,8 @@ const db = createClient(
 function App() {
   const [id, set] = useState(),
     [msg, say] = useState(""),
-    [busy, wait] = useState(false);
+    [busy, wait] = useState(false),
+    [signup, flip] = useState(false);
   useEffect(() => {
     const { data } = db.auth.onAuthStateChange((event, s) =>
       set(s?.user.id || null),
@@ -23,17 +24,20 @@ function App() {
     e.preventDefault();
     wait(true);
     try {
-      const { error } = await db.auth.signInWithOtp({
-        email: e.target.email.value.trim(),
-        options: {
-          emailRedirectTo: location.origin + import.meta.env.BASE_URL,
-        },
-      });
-      say(
-        error
-          ? "Não foi possível enviar. Confira o e-mail autorizado e tente novamente em alguns minutos."
-          : "Confira seu e-mail e abra o link neste computador.",
-      );
+      const f = e.target,
+        creds = { email: f.email.value.trim(), password: f.password.value },
+        { data, error } = await (signup
+          ? db.auth.signUp(creds)
+          : db.auth.signInWithPassword(creds));
+      if (error)
+        say(
+          signup
+            ? "Não foi possível criar a conta. Use o e-mail autorizado e uma senha de 6 ou mais caracteres."
+            : "E-mail ou senha incorretos.",
+        );
+      else if (signup && !data.session)
+        say("Conta criada, mas o Supabase pede confirmação por e-mail.");
+      else say("");
     } finally {
       wait(false);
     }
@@ -80,17 +84,38 @@ function App() {
               aria-label="E-mail"
             />
           </label>
+          <label>
+            <Lock size={19} />
+            <input
+              name="password"
+              required
+              type="password"
+              minLength={6}
+              placeholder="Sua senha"
+              aria-label="Senha"
+              autoComplete={signup ? "new-password" : "current-password"}
+            />
+          </label>
           <button disabled={busy}>
-            {busy ? "Enviando…" : "Enviar link de acesso"}{" "}
+            {busy ? "Aguarde…" : signup ? "Criar conta" : "Entrar"}{" "}
             <ArrowRight size={19} />
           </button>
         </form>
         {msg && <p role="status">{msg}</p>}
+        <button
+          className="ghost"
+          onClick={() => {
+            flip(!signup);
+            say("");
+          }}
+        >
+          {signup ? "Já tenho conta" : "Criar conta"}
+        </button>
         <button className="ghost" onClick={() => set("demo")}>
           Explorar demonstração
         </button>
         <small>
-          <ShieldCheck size={16} /> Acesso privado por e-mail
+          <ShieldCheck size={16} /> Acesso privado
         </small>
       </section>
     </div>
