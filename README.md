@@ -9,7 +9,7 @@ npm run dev
 
 Abra http://localhost:3000. A demonstração grava apenas neste navegador. A conta privada usa o link por e-mail. Abra o link no computador com o servidor ativo. Use Atualizar para buscar alterações de outro dispositivo. Alterações simultâneas usam uma revisão para evitar sobrescritas.
 
-O save é informado manualmente. O capítulo é fictício. O mapa usa dados comunitários. Não há leitura automática dos arquivos.
+O save é informado manualmente. O capítulo é fictício. O mapa usa dados comunitários. Em Progresso é possível anexar a pasta do save. Ela fica só no navegador e o app lista apenas quantidade de arquivos e data de alteração. Não há leitura automática do conteúdo dos arquivos.
 
 ## Outro ambiente
 

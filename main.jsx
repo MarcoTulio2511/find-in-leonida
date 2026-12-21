@@ -25,7 +25,9 @@ function App() {
     try {
       const { error } = await db.auth.signInWithOtp({
         email: e.target.email.value.trim(),
-        options: { emailRedirectTo: location.origin },
+        options: {
+          emailRedirectTo: location.origin + import.meta.env.BASE_URL,
+        },
       });
       say(
         error
