@@ -1,6 +1,6 @@
 // Service worker do Diário de Leonida. VERSION e SHELL são preenchidos no build (vite.config.js).
-const VERSION = '449b5a1027ec'
-const SHELL = ["./assets/index-BRaZAHPL.js","./assets/index-BpoZo-G7.css","./data/leonida.json","./favicon.svg","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./index.html","./manifest.webmanifest"]
+const VERSION = '449b5a1027ec-login'
+const SHELL = ["./assets/index-BRaZAHPL.js","./assets/index-BpoZo-G7.css","./data/leonida.json","./favicon.svg","./icons/apple-touch-icon.png","./icons/icon-192.png","./icons/icon-512.png","./icons/maskable-512.png","./index.html","./login-e-save.js","./manifest.webmanifest"]
 
 const PREFIX = 'leonida-'
 const SHELL_CACHE = `${PREFIX}shell-${VERSION}`
