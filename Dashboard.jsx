@@ -1,5 +1,6 @@
 ﻿import React, { useState, useEffect } from "react";
 import Atlas from "./MapView";
+import SaveFolder from "./SaveFolder";
 import { points } from "./catalog.json";
 import { missions, toggle, advance } from "./progress";
 import {
@@ -140,6 +141,7 @@ export default function Diary({ brand, db, id, exit }) {
                 <button onClick={() => open(!edit)}>
                   {edit ? "Cancelar" : "Editar save"}
                 </button>
+                <SaveFolder owner={id} />
                 {edit && (
                   <form
                     onSubmit={(e) => {

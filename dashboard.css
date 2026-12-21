@@ -70,6 +70,26 @@ progress::-webkit-progress-value {
   background: linear-gradient(90deg, #ff6996, #ffa380);
   border-radius: 12px;
 }
+.folder {
+  display: grid;
+  gap: 8px;
+  max-width: 440px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #ffffff1f;
+}
+.folder small {
+  margin: 0;
+}
+.folder .row > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-wrap: anywhere;
+}
+.folder .ghost {
+  padding: 8px 12px;
+}
 .hero progress {
   max-width: 400px;
 }
