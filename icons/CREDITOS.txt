@@ -1,0 +1,3 @@
+icons/pins: pins do Open GTA 6 Map (fbritoferreira e colaboradores), CC BY 4.0, https://github.com/fbritoferreira/gta6 (sem alterações).
+icons/kinds: ícones da Lucide (https://lucide.dev), licença ISC, ver icons/kinds/LICENSE.
+data/pins.json: tabela gerada com a regra de escolha de pin do Open GTA 6 Map.
