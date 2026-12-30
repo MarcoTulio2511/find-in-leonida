@@ -1,0 +1,23 @@
+name: Manter o Supabase ativo
+
+# O plano gratuito pausa o projeto após cerca de 7 dias sem atividade.
+# Esta requisição semanal consulta o banco com a chave publicável (a mesma que o site já usa).
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar o banco
+        run: |
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 \
+            -H "apikey: sb_publishable_FkcqUqDCiJNGGxOvF1haKg_zWImNcko" \
+            "https://hhdaqusyesfzyofrgeoz.supabase.co/rest/v1/diary?select=user_id&limit=1")
+          echo "Resposta do Supabase: $code"
+          # 401/403 também chegam ao banco (a tabela é privada). Só 5xx ou falha de rede é erro.
+          [ "$code" -ge 100 ] && [ "$code" -lt 500 ]
